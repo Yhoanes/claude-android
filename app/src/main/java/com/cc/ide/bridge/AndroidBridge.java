@@ -329,6 +329,16 @@ public final class AndroidBridge {
     }
 
     @JavascriptInterface
+    public boolean restartEngineAuth(String authToken) {
+        if (!isAuthorized(authToken)) return false;
+        try {
+            return engine.restartEngine();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    @JavascriptInterface
     public void pickProjectDirectoryAuth(final String authToken, final String callbackId) {
         if (!isAuthorized(authToken)) {
             return;

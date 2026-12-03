@@ -95,17 +95,32 @@ public final class AppUpdateManager {
     private volatile boolean pendingInstallAfterPermission = false;
     private volatile WeakReference<WebView> activeWebViewRef = new WeakReference<>(null);
 
-    private static boolean isSpanishLocale() {
+    private static String localeLang() {
         try {
             String lang = Locale.getDefault().getLanguage();
-            return lang != null && lang.toLowerCase(Locale.ROOT).startsWith("es");
+            return lang != null ? lang.toLowerCase(Locale.ROOT) : "en";
         } catch (Throwable t) {
-            return true;
+            return "en";
         }
     }
 
     private static String tr(String es, String en) {
-        return isSpanishLocale() ? es : en;
+        String lang = localeLang();
+        if (lang.startsWith("es")) {
+            return es;
+        }
+        return en;
+    }
+
+    private static String tr3(String es, String en, String ar) {
+        String lang = localeLang();
+        if (lang.startsWith("ar")) {
+            return ar;
+        }
+        if (lang.startsWith("es")) {
+            return es;
+        }
+        return en;
     }
 
     private AppUpdateManager(Context context) {
@@ -376,14 +391,15 @@ public final class AppUpdateManager {
         long now = System.currentTimeMillis();
         if (checkInFlight) {
             if (manual) {
-                showToast(tr("Buscando actualizaciones…", "Checking for updates…"));
+                showToast(tr3("Buscando actualizaciones…", "Checking for updates…", "جارٍ التحقق من التحديثات…"));
             }
             return;
         }
         if (STATE_READY.equals(stateType) && targetVersion != null && getStagedApkFile(appContext).isFile()) {
             if (manual) {
-                showToast(tr("Actualización v" + targetVersion + " lista para instalar",
-                        "Update v" + targetVersion + " is ready to install"));
+                showToast(tr3("Actualización v" + targetVersion + " lista para instalar",
+                        "Update v" + targetVersion + " is ready to install",
+                        "التحديث v" + targetVersion + " جاهز للتثبيت"));
             }
             updateState(STATE_READY, targetVersion);
             return;
@@ -417,8 +433,9 @@ public final class AppUpdateManager {
                 this.lastCheckResult = "up-to-date";
                 updateState(STATE_IDLE, null);
                 if (manual) {
-                    showToast(tr("Claude Code está actualizado (v" + installedVer + ")",
-                            "Claude Code is up to date (v" + installedVer + ")"));
+                    showToast(tr3("Claude Code está actualizado (v" + installedVer + ")",
+                            "Claude Code is up to date (v" + installedVer + ")",
+                            "تطبيق Claude Code محدّث إلى آخر إصدار (v" + installedVer + ")"));
                 }
                 return;
             }
@@ -427,8 +444,9 @@ public final class AppUpdateManager {
                 this.lastCheckResult = "up-to-date";
                 updateState(STATE_IDLE, null);
                 if (manual) {
-                    showToast(tr("Claude Code está actualizado (v" + installedVer + ")",
-                            "Claude Code is up to date (v" + installedVer + ")"));
+                    showToast(tr3("Claude Code está actualizado (v" + installedVer + ")",
+                            "Claude Code is up to date (v" + installedVer + ")",
+                            "تطبيق Claude Code محدّث إلى آخر إصدار (v" + installedVer + ")"));
                 }
                 return;
             }
@@ -437,8 +455,9 @@ public final class AppUpdateManager {
                 this.lastCheckResult = "up-to-date";
                 updateState(STATE_IDLE, null);
                 if (manual) {
-                    showToast(tr("Claude Code está actualizado (v" + installedVer + ")",
-                            "Claude Code is up to date (v" + installedVer + ")"));
+                    showToast(tr3("Claude Code está actualizado (v" + installedVer + ")",
+                            "Claude Code is up to date (v" + installedVer + ")",
+                            "تطبيق Claude Code محدّث إلى آخر إصدار (v" + installedVer + ")"));
                 }
                 return;
             }

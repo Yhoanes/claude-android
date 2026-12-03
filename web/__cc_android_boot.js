@@ -13,6 +13,498 @@
 
   var INITIAL_THEME = window.__CC_HOST_THEME__ || "dark";
   var currentTheme = INITIAL_THEME === "light" ? "light" : "dark";
+  var userLangPref = "system";
+  try { userLangPref = localStorage.getItem("cc_ui_lang") || "system"; } catch (_) {}
+
+  var I18N = {
+    en: {
+      sidebarToggle: "Toggle sidebar",
+      sessionFiles: "Session files",
+      terminal: "Terminal",
+      toggleProjectTerminal: "Toggle project terminal",
+      searchSessions: "Search sessions",
+      newSession: "New session",
+      newSessionIn: "New session in {0}",
+      filterProjects: "Filter projects or sessions…",
+      projects: "Projects",
+      openProjectFolder: "Open project folder",
+      settings: "Settings",
+      projectOptions: "Project options",
+      openInTerminal: "Open in Terminal",
+      removeFromList: "Remove from list",
+      removedFromList: "Removed {0} from list",
+      noConversations: "No conversations yet",
+      sessionOptions: "Session options",
+      renameSessionMenu: "Rename session…",
+      deleteSessionMenu: "Delete session…",
+      renameSessionTitle: "Rename Session",
+      sessionTitleLabel: "Session title",
+      rename: "Rename",
+      sessionRenamed: "Session renamed",
+      couldNotRenameSession: "Could not rename session",
+      deleteSessionTitle: "Delete Session",
+      deleteSessionConfirm: 'Delete "{0}" permanently?',
+      untitled: "Untitled",
+      delete: "Delete",
+      sessionDeleted: "Session deleted",
+      couldNotDeleteSession: "Could not delete session",
+      cancel: "Cancel",
+      save: "Save",
+      saving: "Saving...",
+      confirm: "Confirm",
+      ok: "OK",
+      dismiss: "Dismiss",
+      close: "Close",
+      refresh: "Refresh",
+      loading: "Loading...",
+      apiKeyBtn: "API Key",
+      apiKeyNote: "Sign in directly with an Anthropic API key or compatible endpoint.",
+      customBaseUrlPlaceholder: "Custom Base URL (optional, e.g. https://openrouter.ai/api)",
+      continueWithApiKey: "Continue with API Key",
+      connecting: "Connecting...",
+      keystoreError: "Could not store the API key securely on this device",
+      insertedMention: "Inserted @{0}",
+      sizeLabel: "Size: {0}",
+      mentionInChat: "Mention in chat (@)",
+      editFile: "Edit file",
+      renameEllipsis: "Rename…",
+      deleteEllipsis: "Delete…",
+      renameFileTitle: "Rename File",
+      newFileNameLabel: "New file name",
+      renamedTo: "Renamed to {0}",
+      renameFailed: "Rename failed",
+      deleteFileTitle: "Delete File",
+      deleteFileConfirm: 'Delete "{0}" permanently?',
+      deletedItem: "Deleted {0}",
+      deleteFailed: "Delete failed",
+      loadingSessionFiles: "Loading session files…",
+      noMatchingFiles: "No matching files",
+      noSessionFilesYet: "No files in this session yet",
+      sessionFilesHint: "Files created or edited in this chat will appear here.",
+      fileActions: "File actions",
+      filterSessionFiles: "Filter session files…",
+      procExited: "\r\n[process exited — press Enter to start a new shell]\r\n",
+      restartShell: "Restart project shell",
+      toggleFullscreen: "Toggle fullscreen",
+      hidePanel: "Hide panel (keep shell running)",
+      killTerminal: "Terminate shell for this project",
+      paste: "Paste",
+      couldNotInitTerminal: "Could not initialize terminal",
+      couldNotOpenFolder: "Could not open folder",
+      browseDeviceStorage: "Browse Device Storage",
+      newFolder: "New Folder",
+      createFolderInside: "Create folder inside {0}",
+      createAndOpen: "Create & Open",
+      couldNotCreateFolder: "Could not create folder",
+      open: "Open",
+      savedFile: "Saved {0}",
+      couldNotSaveFile: "Could not save file",
+      saveFailed: "Save failed",
+      tabGeneral: "General",
+      tabPlugins: "Plugins",
+      tabSkills: "Skills",
+      tabApi: "API & Model",
+      tabSystem: "System",
+      never: "Never",
+      oneDay: "1 day",
+      nDays: "{0} days",
+      cliDefault: "(CLI default)",
+      couldNotSaveSetting: "Could not save setting",
+      couldNotLoadSettings: "Could not load settings.",
+      restartingForNewLook: "Applying visual layout…",
+      install: "Install",
+      installing: "Installing...",
+      installedToast: "{0} installed",
+      installFailed: "Install failed",
+      disable: "Disable",
+      enable: "Enable",
+      remove: "Remove",
+      edit: "Edit",
+      uploadSkill: "Upload .zip / .skill",
+      importing: "Importing...",
+      importedSkill: "Imported skill: {0}",
+      importFailed: "Import failed",
+      newSkillBtn: "+ New Skill",
+      newSkillTitle: "New Skill",
+      skillIdLabel: "Skill identifier (slash command)",
+      create: "Create",
+      installedSkillsHdr: "Installed skills in ~/.claude/skills:",
+      removeSkillTitle: "Remove Skill",
+      removeSkillConfirm: 'Remove skill "/{0}"?',
+      removedSkill: "Removed /{0}",
+      activeAuth: "Active Authentication",
+      oauthSub: "Claude.ai Subscription (OAuth)",
+      customEndpoint: "Custom Endpoint",
+      notSignedIn: "Not signed in",
+      savedKeySuffix: " (saved: {0})",
+      keepSavedKeyPlaceholder: "Leave blank to keep saved key",
+      baseUrlLabel: "Base URL (optional)",
+      defaultModelLabel: "Default Model Override (optional)",
+      switchToApiKey: "Switch to API Key",
+      applyApiKey: "Apply API Key",
+      applying: "Applying...",
+      restoreOAuth: "Restore Claude.ai Subscription",
+      clearApiKey: "Clear API Key",
+      languageLabel: "Language",
+      langSystem: "System",
+      appearance: "Appearance",
+      themeDark: "Dark",
+      themeLight: "Light",
+      themeSystem: "System",
+      engineLabel: "Claude Code Engine",
+      checkForUpdates: "Check for Updates",
+      restartHost: "Restart Host",
+      restartingHost: "Restarting Claude Code host…",
+      checkingReleases: "Checking GitHub releases...",
+      installUpdate: "Install Update {0}",
+      account: "Account",
+      claudeSubShort: "Claude.ai Subscription",
+      signedOut: "Signed out",
+      signOut: "Sign out",
+      signOutConfirm: "Sign out of Claude Code on this device? Your projects and chat history will stay saved.",
+      couldNotSignOut: "Could not sign out",
+      chooseOption: "Choose an option",
+      inputTitle: "Input",
+      errorTitle: "Error",
+      warningTitle: "Warning",
+      now: "now"
+    },
+    es: {
+      sidebarToggle: "Alternar barra lateral",
+      sessionFiles: "Archivos de la sesión",
+      terminal: "Terminal",
+      toggleProjectTerminal: "Alternar terminal del proyecto",
+      searchSessions: "Buscar sesiones",
+      newSession: "Nueva sesión",
+      newSessionIn: "Nueva sesión en {0}",
+      filterProjects: "Filtrar proyectos o sesiones…",
+      projects: "Proyectos",
+      openProjectFolder: "Abrir carpeta de proyecto",
+      settings: "Ajustes",
+      projectOptions: "Opciones del proyecto",
+      openInTerminal: "Abrir en Terminal",
+      removeFromList: "Quitar de la lista",
+      removedFromList: "Se quitó {0} de la lista",
+      noConversations: "Aún no hay conversaciones",
+      sessionOptions: "Opciones de sesión",
+      renameSessionMenu: "Renombrar sesión…",
+      deleteSessionMenu: "Eliminar sesión…",
+      renameSessionTitle: "Renombrar sesión",
+      sessionTitleLabel: "Título de la sesión",
+      rename: "Renombrar",
+      sessionRenamed: "Sesión renombrada",
+      couldNotRenameSession: "No se pudo renombrar la sesión",
+      deleteSessionTitle: "Eliminar sesión",
+      deleteSessionConfirm: '¿Eliminar "{0}" permanentemente?',
+      untitled: "Sin título",
+      delete: "Eliminar",
+      sessionDeleted: "Sesión eliminada",
+      couldNotDeleteSession: "No se pudo eliminar la sesión",
+      cancel: "Cancelar",
+      save: "Guardar",
+      saving: "Guardando...",
+      confirm: "Confirmar",
+      ok: "Aceptar",
+      dismiss: "Cerrar",
+      close: "Cerrar",
+      refresh: "Actualizar",
+      loading: "Cargando...",
+      apiKeyBtn: "Clave API",
+      apiKeyNote: "Inicia sesión directamente con una clave API de Anthropic o endpoint compatible.",
+      customBaseUrlPlaceholder: "URL base personalizada (opcional, ej. https://openrouter.ai/api)",
+      continueWithApiKey: "Continuar con clave API",
+      connecting: "Conectando...",
+      keystoreError: "No se pudo guardar la clave API de forma segura en este dispositivo",
+      insertedMention: "Insertado @{0}",
+      sizeLabel: "Tamaño: {0}",
+      mentionInChat: "Mencionar en el chat (@)",
+      editFile: "Editar archivo",
+      renameEllipsis: "Renombrar…",
+      deleteEllipsis: "Eliminar…",
+      renameFileTitle: "Renombrar archivo",
+      newFileNameLabel: "Nuevo nombre de archivo",
+      renamedTo: "Renombrado a {0}",
+      renameFailed: "Error al renombrar",
+      deleteFileTitle: "Eliminar archivo",
+      deleteFileConfirm: '¿Eliminar "{0}" permanentemente?',
+      deletedItem: "Eliminado {0}",
+      deleteFailed: "Error al eliminar",
+      loadingSessionFiles: "Cargando archivos de la sesión…",
+      noMatchingFiles: "No hay archivos coincidentes",
+      noSessionFilesYet: "Aún no hay archivos en esta sesión",
+      sessionFilesHint: "Los archivos creados o editados en este chat aparecerán aquí.",
+      fileActions: "Acciones de archivo",
+      filterSessionFiles: "Filtrar archivos de la sesión…",
+      procExited: "\r\n[proceso finalizado — pulsa Enter para iniciar una nueva shell]\r\n",
+      restartShell: "Reiniciar shell del proyecto",
+      toggleFullscreen: "Pantalla completa",
+      hidePanel: "Ocultar panel (mantener shell activa)",
+      killTerminal: "Terminar shell de este proyecto",
+      paste: "Pegar",
+      couldNotInitTerminal: "No se pudo iniciar la terminal",
+      couldNotOpenFolder: "No se pudo abrir la carpeta",
+      browseDeviceStorage: "Explorar almacenamiento",
+      newFolder: "Nueva carpeta",
+      createFolderInside: "Crear carpeta dentro de {0}",
+      createAndOpen: "Crear y abrir",
+      couldNotCreateFolder: "No se pudo crear la carpeta",
+      open: "Abrir",
+      savedFile: "Guardado {0}",
+      couldNotSaveFile: "No se pudo guardar el archivo",
+      saveFailed: "Error al guardar",
+      tabGeneral: "General",
+      tabPlugins: "Plugins",
+      tabSkills: "Skills",
+      tabApi: "API y Modelo",
+      tabSystem: "Sistema",
+      never: "Nunca",
+      oneDay: "1 día",
+      nDays: "{0} días",
+      cliDefault: "(Por defecto)",
+      couldNotSaveSetting: "No se pudo guardar el ajuste",
+      couldNotLoadSettings: "No se pudieron cargar los ajustes.",
+      restartingForNewLook: "Aplicando nuevo diseño visual…",
+      install: "Instalar",
+      installing: "Instalando...",
+      installedToast: "{0} instalado",
+      installFailed: "Error al instalar",
+      disable: "Desactivar",
+      enable: "Activar",
+      remove: "Eliminar",
+      edit: "Editar",
+      uploadSkill: "Subir .zip / .skill",
+      importing: "Importando...",
+      importedSkill: "Skill importada: {0}",
+      importFailed: "Error al importar",
+      newSkillBtn: "+ Nueva Skill",
+      newSkillTitle: "Nueva Skill",
+      skillIdLabel: "Identificador de skill (comando /)",
+      create: "Crear",
+      installedSkillsHdr: "Skills instaladas en ~/.claude/skills:",
+      removeSkillTitle: "Eliminar Skill",
+      removeSkillConfirm: '¿Eliminar la skill "/{0}"?',
+      removedSkill: "Eliminada /{0}",
+      activeAuth: "Autenticación activa",
+      oauthSub: "Suscripción Claude.ai (OAuth)",
+      customEndpoint: "Endpoint personalizado",
+      notSignedIn: "Sin sesión iniciada",
+      savedKeySuffix: " (guardada: {0})",
+      keepSavedKeyPlaceholder: "Dejar vacío para mantener la clave guardada",
+      baseUrlLabel: "URL Base (opcional)",
+      defaultModelLabel: "Modelo predeterminado (opcional)",
+      switchToApiKey: "Cambiar a clave API",
+      applyApiKey: "Aplicar clave API",
+      applying: "Aplicando...",
+      restoreOAuth: "Restaurar suscripción Claude.ai",
+      clearApiKey: "Borrar clave API",
+      languageLabel: "Idioma",
+      langSystem: "Sistema",
+      appearance: "Apariencia",
+      themeDark: "Oscuro",
+      themeLight: "Claro",
+      themeSystem: "Sistema",
+      engineLabel: "Motor Claude Code",
+      checkForUpdates: "Buscar actualizaciones",
+      restartHost: "Reiniciar host",
+      restartingHost: "Reiniciando host de Claude Code…",
+      checkingReleases: "Buscando versiones en GitHub...",
+      installUpdate: "Instalar actualización {0}",
+      account: "Cuenta",
+      claudeSubShort: "Suscripción Claude.ai",
+      signedOut: "Sesión cerrada",
+      signOut: "Cerrar sesión",
+      signOutConfirm: "¿Cerrar sesión en Claude Code en este dispositivo? Tus proyectos e historial se conservarán.",
+      couldNotSignOut: "No se pudo cerrar sesión",
+      chooseOption: "Elige una opción",
+      inputTitle: "Entrada",
+      errorTitle: "Error",
+      warningTitle: "Advertencia",
+      now: "ahora"
+    },
+    ar: {
+      sidebarToggle: "تبديل الشريط الجانبي",
+      sessionFiles: "ملفات الجلسة",
+      terminal: "الطرفية",
+      toggleProjectTerminal: "تبديل طرفية المشروع",
+      searchSessions: "البحث في الجلسات",
+      newSession: "جلسة جديدة",
+      newSessionIn: "جلسة جديدة في {0}",
+      filterProjects: "تصفية المشاريع أو الجلسات…",
+      projects: "المشاريع",
+      openProjectFolder: "فتح مجلد مشروع",
+      settings: "الإعدادات",
+      projectOptions: "خيارات المشروع",
+      openInTerminal: "فتح في الطرفية",
+      removeFromList: "إزالة من القائمة",
+      removedFromList: "تمت إزالة {0} من القائمة",
+      noConversations: "لا توجد محادثات بعد",
+      sessionOptions: "خيارات الجلسة",
+      renameSessionMenu: "إعادة تسمية الجلسة…",
+      deleteSessionMenu: "حذف الجلسة…",
+      renameSessionTitle: "إعادة تسمية الجلسة",
+      sessionTitleLabel: "عنوان الجلسة",
+      rename: "إعادة تسمية",
+      sessionRenamed: "تمت إعادة تسمية الجلسة",
+      couldNotRenameSession: "تعذّرت إعادة تسمية الجلسة",
+      deleteSessionTitle: "حذف الجلسة",
+      deleteSessionConfirm: 'هل تريد حذف "{0}" نهائيًا؟',
+      untitled: "بدون عنوان",
+      delete: "حذف",
+      sessionDeleted: "تم حذف الجلسة",
+      couldNotDeleteSession: "تعذّر حذف الجلسة",
+      cancel: "إلغاء",
+      save: "حفظ",
+      saving: "جارٍ الحفظ...",
+      confirm: "تأكيد",
+      ok: "موافق",
+      dismiss: "إغلاق",
+      close: "إغلاق",
+      refresh: "تحديث",
+      loading: "جارٍ التحميل...",
+      apiKeyBtn: "مفتاح API",
+      apiKeyNote: "سجّل الدخول مباشرةً باستخدام مفتاح Anthropic API أو نقطة نهاية متوافقة.",
+      customBaseUrlPlaceholder: "رابط أساسي مخصص (اختياري، مثل https://openrouter.ai/api)",
+      continueWithApiKey: "المتابعة بمفتاح API",
+      connecting: "جارٍ الاتصال...",
+      keystoreError: "تعذّر حفظ مفتاح API بأمان على هذا الجهاز",
+      insertedMention: "تم إدراج @{0}",
+      sizeLabel: "الحجم: {0}",
+      mentionInChat: "إشارة في المحادثة (@)",
+      editFile: "تعديل الملف",
+      renameEllipsis: "إعادة تسمية…",
+      deleteEllipsis: "حذف…",
+      renameFileTitle: "إعادة تسمية الملف",
+      newFileNameLabel: "اسم الملف الجديد",
+      renamedTo: "تمت إعادة التسمية إلى {0}",
+      renameFailed: "فشلت إعادة التسمية",
+      deleteFileTitle: "حذف الملف",
+      deleteFileConfirm: 'هل تريد حذف "{0}" نهائيًا؟',
+      deletedItem: "تم حذف {0}",
+      deleteFailed: "فشل الحذف",
+      loadingSessionFiles: "جارٍ تحميل ملفات الجلسة…",
+      noMatchingFiles: "لا توجد ملفات مطابقة",
+      noSessionFilesYet: "لا توجد ملفات في هذه الجلسة بعد",
+      sessionFilesHint: "ستظهر هنا الملفات التي يتم إنشاؤها أو تعديلها في هذه المحادثة.",
+      fileActions: "إجراءات الملف",
+      filterSessionFiles: "تصفية ملفات الجلسة…",
+      procExited: "\r\n[انتهت العملية — اضغط Enter لبدء جلسة طرفية جديدة]\r\n",
+      restartShell: "إعادة تشغيل طرفية المشروع",
+      toggleFullscreen: "ملء الشاشة",
+      hidePanel: "إخفاء اللوحة (مع إبقاء الطرفية قيد التشغيل)",
+      killTerminal: "إنهاء الطرفية لهذا المشروع",
+      paste: "لصق",
+      couldNotInitTerminal: "تعذّر تهيئة الطرفية",
+      couldNotOpenFolder: "تعذّر فتح المجلد",
+      browseDeviceStorage: "استعراض تخزين الجهاز",
+      newFolder: "مجلد جديد",
+      createFolderInside: "إنشاء مجلد داخل {0}",
+      createAndOpen: "إنشاء وفتح",
+      couldNotCreateFolder: "تعذّر إنشاء المجلد",
+      open: "فتح",
+      savedFile: "تم حفظ {0}",
+      couldNotSaveFile: "تعذّر حفظ الملف",
+      saveFailed: "فشل الحفظ",
+      tabGeneral: "عام",
+      tabPlugins: "الإضافات",
+      tabSkills: "المهارات",
+      tabApi: "API والنموذج",
+      tabSystem: "النظام",
+      never: "أبدًا",
+      oneDay: "يوم واحد",
+      nDays: "{0} أيام",
+      cliDefault: "(افتراضي)",
+      couldNotSaveSetting: "تعذّر حفظ الإعداد",
+      couldNotLoadSettings: "تعذّر تحميل الإعدادات.",
+      restartingForNewLook: "جارٍ تطبيق المظهر الجديد…",
+      install: "تثبيت",
+      installing: "جارٍ التثبيت...",
+      installedToast: "تم تثبيت {0}",
+      installFailed: "فشل التثبيت",
+      disable: "تعطيل",
+      enable: "تفعيل",
+      remove: "إزالة",
+      edit: "تعديل",
+      uploadSkill: "رفع .zip / .skill",
+      importing: "جارٍ الاستيراد...",
+      importedSkill: "تم استيراد المهارة: {0}",
+      importFailed: "فشل الاستيراد",
+      newSkillBtn: "+ مهارة جديدة",
+      newSkillTitle: "مهارة جديدة",
+      skillIdLabel: "معرّف المهارة (أمر /)",
+      create: "إنشاء",
+      installedSkillsHdr: "المهارات المثبتة في ~/.claude/skills:",
+      removeSkillTitle: "إزالة المهارة",
+      removeSkillConfirm: 'هل تريد إزالة المهارة "/{0}"؟',
+      removedSkill: "تمت إزالة /{0}",
+      activeAuth: "المصادقة النشطة",
+      oauthSub: "اشتراك Claude.ai (OAuth)",
+      customEndpoint: "نقطة نهاية مخصصة",
+      notSignedIn: "غير مسجّل الدخول",
+      savedKeySuffix: " (محفوظ: {0})",
+      keepSavedKeyPlaceholder: "اتركه فارغًا للاحتفاظ بالمفتاح المحفوظ",
+      baseUrlLabel: "الرابط الأساسي Base URL (اختياري)",
+      defaultModelLabel: "النموذج الافتراضي (اختياري)",
+      switchToApiKey: "التبديل إلى مفتاح API",
+      applyApiKey: "تطبيق مفتاح API",
+      applying: "جارٍ التطبيق...",
+      restoreOAuth: "استعادة اشتراك Claude.ai",
+      clearApiKey: "مسح مفتاح API",
+      languageLabel: "اللغة",
+      langSystem: "النظام",
+      appearance: "المظهر",
+      themeDark: "داكن",
+      themeLight: "فاتح",
+      themeSystem: "النظام",
+      engineLabel: "محرك Claude Code",
+      checkForUpdates: "التحقق من التحديثات",
+      restartHost: "إعادة تشغيل المضيف",
+      restartingHost: "جارٍ إعادة تشغيل مضيف Claude Code…",
+      checkingReleases: "جارٍ التحقق من إصدارات GitHub...",
+      installUpdate: "تثبيت التحديث {0}",
+      account: "الحساب",
+      claudeSubShort: "اشتراك Claude.ai",
+      signedOut: "تم تسجيل الخروج",
+      signOut: "تسجيل الخروج",
+      signOutConfirm: "هل تريد تسجيل الخروج من Claude Code على هذا الجهاز؟ ستبقى مشاريعك وسجل محادثاتك محفوظة.",
+      couldNotSignOut: "تعذّر تسجيل الخروج",
+      chooseOption: "اختر خيارًا",
+      inputTitle: "إدخال",
+      errorTitle: "خطأ",
+      warningTitle: "تحذير",
+      now: "الآن"
+    }
+  };
+
+  function resolveUiLang() {
+    if (userLangPref === "en" || userLangPref === "es" || userLangPref === "ar") {
+      return userLangPref;
+    }
+    var nav = String((navigator && (navigator.language || (navigator.languages && navigator.languages[0]))) || "en").toLowerCase();
+    if (nav.indexOf("ar") === 0) return "ar";
+    if (nav.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  var currentLang = resolveUiLang();
+
+  function tr(key) {
+    var dict = I18N[currentLang] || I18N.en;
+    var str = dict[key] !== undefined ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+    for (var i = 1; i < arguments.length; i++) {
+      str = str.replace("{" + (i - 1) + "}", String(arguments[i] == null ? "" : arguments[i]));
+    }
+    return str;
+  }
+
+  function applyResolvedLanguage() {
+    currentLang = resolveUiLang();
+    var isRtl = currentLang === "ar";
+    document.documentElement.setAttribute("lang", currentLang);
+    document.documentElement.setAttribute("dir", isRtl ? "rtl" : "ltr");
+    if (document.body) {
+      document.body.classList.toggle("cc-rtl", isRtl);
+    }
+  }
   var currentWorkspace = normalizeWsPath(window.__CC_INITIAL_WORKSPACE__ || "/storage/emulated/0/Documents/ClaudeCode");
   var activeChatSessionId = null;
   var collapsedWorkspaces = Object.create(null);
@@ -131,13 +623,13 @@
   function formatRelativeTime(ms) {
     if (!ms) return "";
     var diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
-    if (diffSec < 60) return "now";
+    if (diffSec < 60) return tr("now");
     var diffMin = Math.floor(diffSec / 60);
-    if (diffMin < 60) return diffMin + "m";
+    if (diffMin < 60) return currentLang === "ar" ? (diffMin + " د") : (diffMin + "m");
     var diffHr = Math.floor(diffMin / 60);
-    if (diffHr < 24) return diffHr + "h";
+    if (diffHr < 24) return currentLang === "ar" ? (diffHr + " س") : (diffHr + "h");
     var diffDay = Math.floor(diffHr / 24);
-    if (diffDay < 7) return diffDay + "d";
+    if (diffDay < 7) return currentLang === "ar" ? (diffDay + " ي") : (diffDay + "d");
     var d = new Date(ms);
     var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     return months[d.getMonth()] + " " + d.getDate();
@@ -305,8 +797,29 @@
       ".cc-card { border: 1px solid var(--app-primary-border-color); border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; background: var(--app-secondary-background); }",
       ".cc-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 4px; border: 1px solid var(--app-input-border); background: transparent; color: var(--app-secondary-foreground); font: inherit; font-size: 11.5px; cursor: pointer; }",
       ".cc-pill:hover, .cc-pill.active { color: var(--app-primary-foreground); background: var(--app-ghost-button-hover-background); border-color: var(--app-claude-orange, #d97757); }",
-      "#cc-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 9500; background: var(--app-menu-background); color: var(--app-menu-foreground); border: 1px solid var(--app-menu-border); border-radius: 4px; padding: 7px 12px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.16s ease; }",
-      "#cc-toast.visible { opacity: 1; }"
+      "#cc-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 9500; background: var(--app-menu-background); color: var(--app-menu-foreground); border: 1px solid var(--app-menu-border); border-radius: 4px; padding: 7px 12px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.16s ease; unicode-bidi: plaintext; }",
+      "#cc-toast.visible { opacity: 1; }",
+      /* Bidirectional text & full Right-to-Left (Arabic) layout rules */
+      ".cc-input:not(.cc-ltr), .cc-editor-area:not(.cc-ltr) { unicode-bidi: plaintext; }",
+      ".cc-ltr { direction: ltr !important; unicode-bidi: embed !important; text-align: left !important; }",
+      "body.cc-rtl #cc-sidebar { left: auto; right: 0; border-right: none; border-left: 1px solid var(--app-primary-border-color); }",
+      "@media (min-width: 680px) {",
+      "  body.cc-authed.cc-sb-open.cc-rtl #root { margin-left: 0 !important; margin-right: var(--cc-sb-w) !important; }",
+      "  body.cc-authed.cc-sb-open.cc-rtl #cc-term-dock { left: 0 !important; right: var(--cc-sb-w) !important; }",
+      "}",
+      "@media (max-width: 679px) {",
+      "  body.cc-rtl #cc-sidebar { box-shadow: -8px 0 28px rgba(0, 0, 0, 0.45); }",
+      "}",
+      "body.cc-rtl #cc-sidebar .cc-sb-top { padding: 0 14px 0 8px; }",
+      "body.cc-rtl #cc-sidebar .cc-sb-search { padding: 4px 30px 4px 8px; }",
+      "body.cc-rtl #cc-sidebar .cc-ws-sessions { padding-left: 0; padding-right: 12px; }",
+      "body.cc-rtl #cc-sidebar .groupHeader_OOQiHg { padding: 0 8px 0 4px; }",
+      "body.cc-rtl #cc-sidebar .sessionRowWrap { padding-right: 0; padding-left: 2px; }",
+      "body.cc-rtl #cc-sidebar .cc-sb-foot-item, body.cc-rtl .cc-ctx-item, body.cc-rtl .cc-file-main, body.cc-rtl #cc-sidebar .sectionToggle_djirOA { text-align: right; }",
+      "body.cc-rtl #cc-sidebar .sectionChevron_djirOA:not(.sectionChevronExpanded_djirOA), body.cc-rtl #cc-sidebar .groupChevron_OOQiHg:not(.groupChevronExpanded_OOQiHg) { transform: scaleX(-1); }",
+      "body.cc-rtl #cc-files-popover { right: auto; left: 10px; }",
+      "body.cc-rtl .cc-fp-hdr { padding: 8px 12px 8px 8px; }",
+      "body.cc-rtl #cc-term-dock { direction: ltr; }"
     ].join("\n");
     document.head.appendChild(st);
   }
@@ -483,7 +996,7 @@
   }
 
   function openPromptModal(opts) {
-    openDialog(opts.title || "Input", function (container) {
+    openDialog(opts.title || tr("inputTitle"), function (container) {
       if (opts.label) {
         var lbl = document.createElement("label");
         lbl.className = "cc-label";
@@ -493,6 +1006,7 @@
       var inp = document.createElement("input");
       inp.type = "text";
       inp.className = "cc-input";
+      inp.setAttribute("dir", opts.ltr ? "ltr" : "auto");
       inp.value = opts.initialValue || "";
       inp.placeholder = opts.placeholder || "";
       inp.style.marginBottom = "14px";
@@ -503,13 +1017,13 @@
       var cancelBtn = document.createElement("button");
       cancelBtn.type = "button";
       cancelBtn.className = "cc-btn";
-      cancelBtn.textContent = "Cancel";
+      cancelBtn.textContent = tr("cancel");
       cancelBtn.onclick = function () { closeDialog(); };
 
       var okBtn = document.createElement("button");
       okBtn.type = "button";
       okBtn.className = "cc-btn primary";
-      okBtn.textContent = opts.confirmLabel || "Save";
+      okBtn.textContent = opts.confirmLabel || tr("save");
 
       function submit() {
         var v = inp.value.trim();
@@ -541,10 +1055,10 @@
   }
 
   function openConfirmModal(opts) {
-    openDialog(opts.title || "Confirm", function (container) {
+    openDialog(opts.title || tr("confirm"), function (container) {
       var msg = document.createElement("div");
-      msg.style.cssText = "font-size:13px;line-height:1.45;color:var(--app-primary-foreground);margin-bottom:16px;word-break:break-word;";
-      msg.textContent = opts.message || "Are you sure?";
+      msg.style.cssText = "font-size:13px;line-height:1.45;color:var(--app-primary-foreground);margin-bottom:16px;word-break:break-word;unicode-bidi:plaintext;";
+      msg.textContent = opts.message || "";
       container.appendChild(msg);
 
       var actions = document.createElement("div");
@@ -552,13 +1066,13 @@
       var cancelBtn = document.createElement("button");
       cancelBtn.type = "button";
       cancelBtn.className = "cc-btn";
-      cancelBtn.textContent = "Cancel";
+      cancelBtn.textContent = tr("cancel");
       cancelBtn.onclick = function () { closeDialog(); };
 
       var okBtn = document.createElement("button");
       okBtn.type = "button";
       okBtn.className = "cc-btn " + (opts.danger ? "danger" : "primary");
-      okBtn.textContent = opts.confirmLabel || "Confirm";
+      okBtn.textContent = opts.confirmLabel || tr("confirm");
       okBtn.onclick = function () {
         closeDialog();
         if (typeof opts.onConfirm === "function") opts.onConfirm();
@@ -631,31 +1145,33 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "fullWidthButton_Eg8KCQ";
-    btn.textContent = "API Key";
+    btn.textContent = tr("apiKeyBtn");
 
     var note = document.createElement("p");
     note.className = "noteBeneathButton_Eg8KCQ";
-    note.textContent = "Sign in directly with an Anthropic API key or compatible endpoint.";
+    note.textContent = tr("apiKeyNote");
 
     var formWrap = document.createElement("div");
     formWrap.style.cssText = "display:none;margin-top:10px;padding:12px;border:1px solid var(--app-input-border);border-radius:4px;background:var(--app-secondary-background);";
 
     var keyInput = document.createElement("input");
     keyInput.type = "password";
-    keyInput.className = "codeInput_Eg8KCQ";
+    keyInput.className = "codeInput_Eg8KCQ cc-ltr";
+    keyInput.setAttribute("dir", "ltr");
     keyInput.placeholder = "sk-ant-api03-...";
     keyInput.style.marginBottom = "8px";
 
     var urlInput = document.createElement("input");
     urlInput.type = "text";
-    urlInput.className = "codeInput_Eg8KCQ";
-    urlInput.placeholder = "Custom Base URL (optional, e.g. https://openrouter.ai/api)";
+    urlInput.className = "codeInput_Eg8KCQ cc-ltr";
+    urlInput.setAttribute("dir", "ltr");
+    urlInput.placeholder = tr("customBaseUrlPlaceholder");
     urlInput.style.marginBottom = "8px";
 
     var submitBtn = document.createElement("button");
     submitBtn.type = "button";
     submitBtn.className = "fullWidthButton_Eg8KCQ primary_Eg8KCQ";
-    submitBtn.textContent = "Continue with API Key";
+    submitBtn.textContent = tr("continueWithApiKey");
     submitBtn.onclick = function () {
       var k = keyInput.value.trim();
       if (!k) {
@@ -663,11 +1179,11 @@
         return;
       }
       submitBtn.disabled = true;
-      submitBtn.textContent = "Connecting...";
+      submitBtn.textContent = tr("connecting");
       if (!persistApiKeySecurely(k)) {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Continue with API Key";
-        showToast("Could not store the API key securely on this device");
+        submitBtn.textContent = tr("continueWithApiKey");
+        showToast(tr("keystoreError"));
         return;
       }
       apiPost("/api/auth/config", {
@@ -677,7 +1193,7 @@
         navigateAfterAuthChange(res);
       }).catch(function () {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Continue with API Key";
+        submitBtn.textContent = tr("continueWithApiKey");
       });
     };
 
@@ -738,7 +1254,7 @@
 
   function setWorkspaceLabel(ws) {
     if (ws) currentWorkspace = normalizeWsPath(ws);
-    if (dockFolderSpan) dockFolderSpan.textContent = "Terminal · " + basename(currentWorkspace);
+    if (dockFolderSpan) dockFolderSpan.textContent = tr("terminal") + " · " + basename(currentWorkspace);
   }
 
   function setSidebarOpen(open, skipHistoryBack) {
@@ -798,19 +1314,19 @@
 
   function promptRenameChatSession(sessionObj) {
     openPromptModal({
-      title: "Rename Session",
-      label: "Session title",
+      title: tr("renameSessionTitle"),
+      label: tr("sessionTitleLabel"),
       initialValue: sessionObj.title || "",
-      confirmLabel: "Rename",
+      confirmLabel: tr("rename"),
       onConfirm: function (newTitle) {
         apiPost("/api/sessions/rename", { sessionId: sessionObj.id, title: newTitle }).then(function (r) {
           if (r && r.ok) {
             sessionObj.title = r.title;
             dispatchExtensionRequest({ type: "session_renamed", sessionId: sessionObj.id, title: r.title });
             renderWorkspacesTreeDom();
-            showToast("Session renamed");
+            showToast(tr("sessionRenamed"));
           } else {
-            showToast((r && r.error) || "Could not rename session");
+            showToast((r && r.error) || tr("couldNotRenameSession"));
           }
         });
       }
@@ -819,9 +1335,9 @@
 
   function promptDeleteChatSession(sessionObj) {
     openConfirmModal({
-      title: "Delete Session",
-      message: 'Delete "' + (sessionObj.title || "Untitled") + '" permanently?',
-      confirmLabel: "Delete",
+      title: tr("deleteSessionTitle"),
+      message: tr("deleteSessionConfirm", sessionObj.title || tr("untitled")),
+      confirmLabel: tr("delete"),
       danger: true,
       onConfirm: function () {
         apiPost("/api/sessions/delete", { sessionId: sessionObj.id }).then(function (r) {
@@ -831,9 +1347,9 @@
               dispatchExtensionRequest({ type: "create_new_conversation" });
             }
             refreshSidebarTree();
-            showToast("Session deleted");
+            showToast(tr("sessionDeleted"));
           } else {
-            showToast((r && r.error) || "Could not delete session");
+            showToast((r && r.error) || tr("couldNotDeleteSession"));
           }
         });
       }
@@ -865,7 +1381,7 @@
     }
     dispatchExtensionRequest({ type: "insert_at_mention", text: rel });
     closeFilesPopover();
-    showToast("Inserted @" + basename(fullPath));
+    showToast(tr("insertedMention", basename(fullPath)));
   }
 
   function openProjectFileItem(item) {
@@ -888,8 +1404,8 @@
         card.className = "cc-card";
         card.innerHTML =
           '<div style="font-weight:500;margin-bottom:4px">' + escapeHtml(item.name) + "</div>" +
-          '<div style="font-family:var(--app-monospace-font-family,monospace);font-size:11.5px;color:var(--app-secondary-foreground);word-break:break-all;margin-bottom:6px">' + escapeHtml(item.path) + "</div>" +
-          '<div style="font-size:12px;color:var(--app-secondary-foreground)">Size: ' + escapeHtml(formatBytes(item.size)) + "</div>";
+          '<div class="cc-ltr" style="font-family:var(--app-monospace-font-family,monospace);font-size:11.5px;color:var(--app-secondary-foreground);word-break:break-all;margin-bottom:6px">' + escapeHtml(item.path) + "</div>" +
+          '<div style="font-size:12px;color:var(--app-secondary-foreground)">' + escapeHtml(tr("sizeLabel", formatBytes(item.size))) + "</div>";
         container.appendChild(card);
 
         var row = document.createElement("div");
@@ -897,7 +1413,7 @@
         var mBtn = document.createElement("button");
         mBtn.type = "button";
         mBtn.className = "cc-btn primary";
-        mBtn.textContent = "Mention in chat (@)";
+        mBtn.textContent = tr("mentionInChat");
         mBtn.onclick = function () {
           closeDialog();
           insertFileMentionInChat(item.path);
@@ -905,12 +1421,12 @@
         var rBtn = document.createElement("button");
         rBtn.type = "button";
         rBtn.className = "cc-btn";
-        rBtn.textContent = "Rename";
+        rBtn.textContent = tr("rename");
         rBtn.onclick = function () { promptRenameFsEntry(item); };
         var dBtn = document.createElement("button");
         dBtn.type = "button";
         dBtn.className = "cc-btn danger";
-        dBtn.textContent = "Delete";
+        dBtn.textContent = tr("delete");
         dBtn.onclick = function () { promptDeleteFsEntry(item); };
         row.appendChild(mBtn);
         row.appendChild(rBtn);
@@ -927,18 +1443,19 @@
   function promptRenameFsEntry(item) {
     closeFilesPopover(true);
     openPromptModal({
-      title: "Rename File",
-      label: "New file name",
+      title: tr("renameFileTitle"),
+      label: tr("newFileNameLabel"),
       initialValue: item.name,
-      confirmLabel: "Rename",
+      confirmLabel: tr("rename"),
+      ltr: true,
       onConfirm: function (newName) {
         if (newName === item.name) return;
         apiPost("/api/fs/rename", { targetPath: item.path, newName: newName }).then(function (r) {
           if (r && r.ok) {
             refreshFilesTree();
-            showToast("Renamed to " + r.name);
+            showToast(tr("renamedTo", r.name));
           } else {
-            showToast((r && r.error) || "Rename failed");
+            showToast((r && r.error) || tr("renameFailed"));
           }
         });
       }
@@ -948,17 +1465,17 @@
   function promptDeleteFsEntry(item) {
     closeFilesPopover(true);
     openConfirmModal({
-      title: "Delete File",
-      message: 'Delete "' + item.name + '" permanently?',
-      confirmLabel: "Delete",
+      title: tr("deleteFileTitle"),
+      message: tr("deleteFileConfirm", item.name),
+      confirmLabel: tr("delete"),
       danger: true,
       onConfirm: function () {
         apiPost("/api/fs/delete", { targetPath: item.path }).then(function (r) {
           if (r && r.ok) {
             refreshFilesTree();
-            showToast("Deleted " + item.name);
+            showToast(tr("deletedItem", item.name));
           } else {
-            showToast((r && r.error) || "Delete failed");
+            showToast((r && r.error) || tr("deleteFailed"));
           }
         });
       }
@@ -988,7 +1505,7 @@
     if (cachedSessionFiles === null) {
       var loading = document.createElement("div");
       loading.style.cssText = "padding:14px 10px;font-size:12px;color:var(--app-secondary-foreground);opacity:0.7;text-align:center;";
-      loading.textContent = "Loading session files…";
+      loading.textContent = tr("loadingSessionFiles");
       fpBodyEl.appendChild(loading);
       return;
     }
@@ -1007,9 +1524,9 @@
       empty.style.cssText = "padding:18px 14px;text-align:center;";
       empty.innerHTML =
         '<div style="font-size:12.5px;color:var(--app-secondary-foreground);margin-bottom:4px">' +
-        (q ? "No matching files" : "No files in this session yet") +
+        escapeHtml(q ? tr("noMatchingFiles") : tr("noSessionFilesYet")) +
         "</div>" +
-        (q ? "" : '<div style="font-size:11.5px;color:var(--app-secondary-foreground);opacity:0.65;line-height:1.4">Files created or edited in this chat will appear here.</div>');
+        (q ? "" : '<div style="font-size:11.5px;color:var(--app-secondary-foreground);opacity:0.65;line-height:1.4">' + escapeHtml(tr("sessionFilesHint")) + "</div>");
       fpBodyEl.appendChild(empty);
       return;
     }
@@ -1024,7 +1541,7 @@
       mainBtn.title = it.path;
       mainBtn.innerHTML =
         '<span class="cc-file-ico">' + SVG.file14 + "</span>" +
-        '<span class="cc-file-name">' + escapeHtml(it.name) + "</span>" +
+        '<span class="cc-file-name cc-bidi-auto">' + escapeHtml(it.name) + "</span>" +
         '<span style="font-size:11px;color:var(--app-secondary-foreground);opacity:0.65;flex-shrink:0">' + escapeHtml(formatBytes(it.size)) + "</span>";
       mainBtn.onclick = function () {
         openProjectFileItem(it);
@@ -1033,32 +1550,32 @@
       var moreBtn = document.createElement("button");
       moreBtn.type = "button";
       moreBtn.className = "cc-row-btn";
-      moreBtn.title = "File actions";
+      moreBtn.title = tr("fileActions");
       moreBtn.innerHTML = SVG.dots14;
       moreBtn.onclick = function (ev) {
         ev.stopPropagation();
         var menuItems = [
           {
-            label: "Mention in chat (@)",
+            label: tr("mentionInChat"),
             icon: SVG.at14,
             onClick: function () { insertFileMentionInChat(it.path); }
           }
         ];
         if (!isImagePath(it.path) && !isBinaryFilePath(it.path)) {
           menuItems.push({
-            label: "Edit file",
+            label: tr("editFile"),
             icon: SVG.edit14,
             onClick: function () { openProjectFileItem(it); }
           });
         }
         menuItems.push({ separator: true });
         menuItems.push({
-          label: "Rename…",
+          label: tr("renameEllipsis"),
           icon: SVG.edit14,
           onClick: function () { promptRenameFsEntry(it); }
         });
         menuItems.push({
-          label: "Delete…",
+          label: tr("deleteEllipsis"),
           icon: SVG.trash14,
           danger: true,
           onClick: function () { promptDeleteFsEntry(it); }
@@ -1082,7 +1599,7 @@
 
     var titleWrap = document.createElement("div");
     titleWrap.className = "cc-fp-title";
-    titleWrap.innerHTML = SVG.file14 + "<span>Session files</span>";
+    titleWrap.innerHTML = SVG.file14 + "<span>" + escapeHtml(tr("sessionFiles")) + "</span>";
 
     var actRow = document.createElement("div");
     actRow.style.cssText = "display:inline-flex;align-items:center;gap:2px;flex-shrink:0;";
@@ -1090,14 +1607,14 @@
     var rfBtn = document.createElement("button");
     rfBtn.type = "button";
     rfBtn.className = "cc-row-btn";
-    rfBtn.title = "Refresh";
+    rfBtn.title = tr("refresh");
     rfBtn.innerHTML = SVG.refresh14;
     rfBtn.onclick = function () { refreshFilesTree(); };
 
     var clBtn = document.createElement("button");
     clBtn.type = "button";
     clBtn.className = "cc-row-btn";
-    clBtn.title = "Close";
+    clBtn.title = tr("close");
     clBtn.innerHTML = SVG.close16;
     clBtn.onclick = function () { closeFilesPopover(); };
 
@@ -1116,8 +1633,9 @@
     sBox.innerHTML = SVG.searchOfficial;
     var sInp = document.createElement("input");
     sInp.type = "search";
+    sInp.setAttribute("dir", "auto");
     sInp.className = "cc-sb-search searchInput_OOQiHg";
-    sInp.placeholder = "Filter session files…";
+    sInp.placeholder = tr("filterSessionFiles");
     sInp.oninput = function () {
       filesFilterQuery = sInp.value.trim().toLowerCase();
       renderFilesTreeDom();
@@ -1200,8 +1718,8 @@
     sbSearchToggleBtn = document.createElement("button");
     sbSearchToggleBtn.type = "button";
     sbSearchToggleBtn.className = "cc-row-btn";
-    sbSearchToggleBtn.title = "Search sessions";
-    sbSearchToggleBtn.setAttribute("aria-label", "Search sessions");
+    sbSearchToggleBtn.title = tr("searchSessions");
+    sbSearchToggleBtn.setAttribute("aria-label", tr("searchSessions"));
     sbSearchToggleBtn.innerHTML = SVG.search16;
     sbSearchToggleBtn.onclick = function () {
       searchBarOpen = !searchBarOpen;
@@ -1226,7 +1744,7 @@
     var newBtn = document.createElement("button");
     newBtn.type = "button";
     newBtn.className = "cc-sb-new-pill";
-    newBtn.innerHTML = SVG.plus15 + "<span>New session</span>";
+    newBtn.innerHTML = SVG.plus15 + "<span>" + escapeHtml(tr("newSession")) + "</span>";
     newBtn.onclick = startNewChatInCurrentWorkspace;
     newWrap.appendChild(newBtn);
     sidebarEl.appendChild(newWrap);
@@ -1239,8 +1757,9 @@
     searchBox.innerHTML = SVG.searchOfficial;
     sbSearchInput = document.createElement("input");
     sbSearchInput.type = "search";
+    sbSearchInput.setAttribute("dir", "auto");
     sbSearchInput.className = "cc-sb-search searchInput_OOQiHg";
-    sbSearchInput.placeholder = "Filter projects or sessions…";
+    sbSearchInput.placeholder = tr("filterProjects");
     sbSearchInput.oninput = function () {
       sidebarFilterQuery = sbSearchInput.value.trim().toLowerCase();
       renderWorkspacesTreeDom();
@@ -1265,7 +1784,7 @@
     sbSecChevHolder.innerHTML = SVG.chevOfficial("sectionChevron_djirOA sectionChevronExpanded_djirOA");
     var secLbl = document.createElement("span");
     secLbl.className = "sectionLabel_djirOA";
-    secLbl.textContent = "Projects";
+    secLbl.textContent = tr("projects");
     secToggle.appendChild(sbSecChevHolder);
     secToggle.appendChild(secLbl);
     secToggle.onclick = function () {
@@ -1281,8 +1800,8 @@
     var addFolderBtn = document.createElement("button");
     addFolderBtn.type = "button";
     addFolderBtn.className = "cc-row-btn";
-    addFolderBtn.title = "Open project folder";
-    addFolderBtn.setAttribute("aria-label", "Open folder");
+    addFolderBtn.title = tr("openProjectFolder");
+    addFolderBtn.setAttribute("aria-label", tr("openProjectFolder"));
     addFolderBtn.innerHTML = SVG.newFolder15;
     addFolderBtn.onclick = function () {
       closeSidebarIfMobileOverlay(true);
@@ -1313,7 +1832,7 @@
     var setBtn = document.createElement("button");
     setBtn.type = "button";
     setBtn.className = "cc-sb-foot-item";
-    setBtn.innerHTML = SVG.gear15 + "<span>Settings</span>";
+    setBtn.innerHTML = SVG.gear15 + "<span>" + escapeHtml(tr("settings")) + "</span>";
     setBtn.onclick = function () {
       closeSidebarIfMobileOverlay(true);
       openSettingsDialog("general");
@@ -1363,7 +1882,7 @@
       folderIco.innerHTML = SVG.folder15;
 
       var grpName = document.createElement("span");
-      grpName.className = "groupName_OOQiHg";
+      grpName.className = "groupName_OOQiHg cc-bidi-auto";
       grpName.textContent = wsName;
 
       grpHdr.appendChild(chevWrap);
@@ -1373,7 +1892,7 @@
       var newInWs = document.createElement("button");
       newInWs.type = "button";
       newInWs.className = "cc-row-btn";
-      newInWs.title = "New session in " + wsName;
+      newInWs.title = tr("newSessionIn", wsName);
       newInWs.innerHTML = SVG.plus14;
       newInWs.onclick = function (ev) {
         ev.stopPropagation();
@@ -1385,13 +1904,13 @@
       var wsMenuBtn = document.createElement("button");
       wsMenuBtn.type = "button";
       wsMenuBtn.className = "cc-row-btn";
-      wsMenuBtn.title = "Project options";
+      wsMenuBtn.title = tr("projectOptions");
       wsMenuBtn.innerHTML = SVG.dots14;
       wsMenuBtn.onclick = function (ev) {
         ev.stopPropagation();
         var items = [
           {
-            label: "New session",
+            label: tr("newSession"),
             icon: SVG.plus14,
             onClick: function () {
               if (ws.active) startNewChatInCurrentWorkspace();
@@ -1399,7 +1918,7 @@
             }
           },
           {
-            label: "Open in Terminal",
+            label: tr("openInTerminal"),
             icon: SVG.terminal14,
             onClick: function () {
               if (ws.active) {
@@ -1416,13 +1935,13 @@
         if (!ws.active) {
           items.push({ separator: true });
           items.push({
-            label: "Remove from list",
+            label: tr("removeFromList"),
             icon: SVG.trash14,
             danger: true,
             onClick: function () {
               apiPost("/api/workspaces/remove", { workspace: ws.path }).then(function () {
                 refreshSidebarTree();
-                showToast("Removed " + wsName + " from list");
+                showToast(tr("removedFromList", wsName));
               });
             }
           });
@@ -1449,7 +1968,7 @@
         if (filteredSessions.length === 0) {
           var emptyNote = document.createElement("div");
           emptyNote.className = "cc-empty-note";
-          emptyNote.textContent = "No conversations yet";
+          emptyNote.textContent = tr("noConversations");
           subWrap.appendChild(emptyNote);
         } else {
           var liveSid = getLiveSessionId();
@@ -1463,7 +1982,7 @@
             item.className = "sessionItem_OOQiHg" + (isActive ? " active_OOQiHg" : "");
             item.title = s.title;
             item.innerHTML =
-              '<span class="sessionName_OOQiHg">' + escapeHtml(s.title) + "</span>" +
+              '<span class="sessionName_OOQiHg cc-bidi-auto">' + escapeHtml(s.title) + "</span>" +
               '<span class="sessionMeta_OOQiHg"><span class="sessionTime_OOQiHg">' +
               escapeHtml(formatRelativeTime(s.updatedAt)) +
               "</span></span>";
@@ -1474,18 +1993,18 @@
             var moreBtn = document.createElement("button");
             moreBtn.type = "button";
             moreBtn.className = "cc-row-btn";
-            moreBtn.title = "Session options";
+            moreBtn.title = tr("sessionOptions");
             moreBtn.innerHTML = SVG.dots14;
             moreBtn.onclick = function (ev) {
               ev.stopPropagation();
               showContextMenu(moreBtn, [
                 {
-                  label: "Rename session…",
+                  label: tr("renameSessionMenu"),
                   icon: SVG.edit14,
                   onClick: function () { promptRenameChatSession(s); }
                 },
                 {
-                  label: "Delete session…",
+                  label: tr("deleteSessionMenu"),
                   icon: SVG.trash14,
                   danger: true,
                   onClick: function () { promptDeleteChatSession(s); }
@@ -1545,8 +2064,8 @@
       hdrSidebarBtn.type = "button";
       hdrSidebarBtn.setAttribute("data-cc-hdr-injected", "sidebar");
       hdrSidebarBtn.className = "iconButton_YKLzCw iconButton20_YKLzCw";
-      hdrSidebarBtn.setAttribute("aria-label", "Toggle sidebar");
-      hdrSidebarBtn.title = "Toggle sidebar";
+      hdrSidebarBtn.setAttribute("aria-label", tr("sidebarToggle"));
+      hdrSidebarBtn.title = tr("sidebarToggle");
       hdrSidebarBtn.innerHTML = SVG.sidebar20;
       hdrSidebarBtn.onclick = toggleSidebar;
     }
@@ -1556,8 +2075,9 @@
       hdrFilesBtn.type = "button";
       hdrFilesBtn.setAttribute("data-cc-hdr-injected", "files");
       hdrFilesBtn.className = "iconButton_YKLzCw iconButton20_YKLzCw";
-      hdrFilesBtn.setAttribute("aria-label", "Session files");
-      hdrFilesBtn.title = "Session files";
+      hdrSidebarBtn.setAttribute("aria-label", tr("sidebarToggle"));
+      hdrFilesBtn.setAttribute("aria-label", tr("sessionFiles"));
+      hdrFilesBtn.title = tr("sessionFiles");
       hdrFilesBtn.innerHTML = SVG.files20;
       hdrFilesBtn.onclick = toggleFilesPopover;
     }
@@ -1567,8 +2087,8 @@
       hdrTermBtn.type = "button";
       hdrTermBtn.setAttribute("data-cc-hdr-injected", "term");
       hdrTermBtn.className = "iconButton_YKLzCw iconButton20_YKLzCw" + (ptyAlive ? " cc-term-running" : "");
-      hdrTermBtn.setAttribute("aria-label", "Terminal");
-      hdrTermBtn.title = "Toggle project terminal";
+      hdrTermBtn.setAttribute("aria-label", tr("terminal"));
+      hdrTermBtn.title = tr("toggleProjectTerminal");
       hdrTermBtn.innerHTML = SVG.terminal20;
       hdrTermBtn.onclick = toggleTerminalDock;
     }
@@ -1756,7 +2276,7 @@
           fitAndNotifyPty();
         } else if (msg.type === "exit") {
           setPtyStatus(false);
-          if (termInstance) termInstance.write("\r\n[process exited — press Enter to start a new shell]\r\n");
+          if (termInstance) termInstance.write(tr("procExited"));
         }
       } catch (_) {}
     };
@@ -1800,7 +2320,7 @@
     dockDotEl = document.createElement("span");
     dockDotEl.className = "cc-dock-dot" + (ptyAlive ? " live" : "");
     dockFolderSpan = document.createElement("span");
-    dockFolderSpan.textContent = "Terminal · " + basename(currentWorkspace);
+    dockFolderSpan.textContent = tr("terminal") + " · " + basename(currentWorkspace);
     titleWrap.appendChild(dockDotEl);
     titleWrap.appendChild(dockFolderSpan);
 
@@ -1810,8 +2330,8 @@
     var restartBtn = document.createElement("button");
     restartBtn.type = "button";
     restartBtn.className = "iconButton_YKLzCw iconButton16_YKLzCw";
-    restartBtn.title = "Restart project shell";
-    restartBtn.setAttribute("aria-label", "Restart shell");
+    restartBtn.title = tr("restartShell");
+    restartBtn.setAttribute("aria-label", tr("restartShell"));
     restartBtn.innerHTML = SVG.restart16;
     restartBtn.onclick = function () {
       if (termInstance) termInstance.reset();
@@ -1830,8 +2350,8 @@
     dockMaxBtn = document.createElement("button");
     dockMaxBtn.type = "button";
     dockMaxBtn.className = "iconButton_YKLzCw iconButton16_YKLzCw";
-    dockMaxBtn.title = "Toggle fullscreen";
-    dockMaxBtn.setAttribute("aria-label", "Toggle fullscreen");
+    dockMaxBtn.title = tr("toggleFullscreen");
+    dockMaxBtn.setAttribute("aria-label", tr("toggleFullscreen"));
     dockMaxBtn.innerHTML = SVG.maximize16;
     dockMaxBtn.onclick = function () {
       var isFull = document.body.classList.toggle("cc-term-dock-full");
@@ -1842,16 +2362,16 @@
     var hideBtn = document.createElement("button");
     hideBtn.type = "button";
     hideBtn.className = "iconButton_YKLzCw iconButton16_YKLzCw";
-    hideBtn.title = "Hide panel (keep shell running)";
-    hideBtn.setAttribute("aria-label", "Hide panel");
+    hideBtn.title = tr("hidePanel");
+    hideBtn.setAttribute("aria-label", tr("hidePanel"));
     hideBtn.innerHTML = SVG.minimize16;
     hideBtn.onclick = function () { hideTerminalDock(); };
 
     var killBtn = document.createElement("button");
     killBtn.type = "button";
     killBtn.className = "iconButton_YKLzCw iconButton16_YKLzCw";
-    killBtn.title = "Terminate shell for this project";
-    killBtn.setAttribute("aria-label", "Kill terminal");
+    killBtn.title = tr("killTerminal");
+    killBtn.setAttribute("aria-label", tr("killTerminal"));
     killBtn.innerHTML = SVG.close16;
     killBtn.onclick = function () {
       if (ptySocket && ptySocket.readyState === 1) {
@@ -1890,7 +2410,7 @@
       { label: "↓", seq: "\x1b[B" },
       { label: "←", seq: "\x1b[D" },
       { label: "→", seq: "\x1b[C" },
-      { label: "Paste", paste: true }
+      { label: tr("paste"), paste: true }
     ].forEach(function (k) {
       var kb = document.createElement("button");
       kb.type = "button";
@@ -2033,7 +2553,7 @@
   }
 
   function openFolderDialog() {
-    openDialog("Open Project Folder", function (container) {
+    openDialog(tr("openProjectFolder"), function (container) {
       var browsePath = currentWorkspace;
 
       var topRow = document.createElement("div");
@@ -2042,7 +2562,7 @@
       var sysBtn = document.createElement("button");
       sysBtn.type = "button";
       sysBtn.className = "cc-btn primary";
-      sysBtn.textContent = "Browse Device Storage";
+      sysBtn.textContent = tr("browseDeviceStorage");
       sysBtn.onclick = function () {
         var b = getBridge();
         if (b && typeof b.pickProjectDirectoryAuth === "function" && BRIDGE_TOKEN) {
@@ -2058,19 +2578,19 @@
       var newDirBtn = document.createElement("button");
       newDirBtn.type = "button";
       newDirBtn.className = "cc-btn";
-      newDirBtn.textContent = "New Folder";
+      newDirBtn.textContent = tr("newFolder");
       newDirBtn.onclick = function () {
         openPromptModal({
-          title: "New Folder",
-          label: "Create folder inside " + browsePath,
+          title: tr("newFolder"),
+          label: tr("createFolderInside", browsePath),
           placeholder: "my-project",
-          confirmLabel: "Create & Open",
+          confirmLabel: tr("createAndOpen"),
           onConfirm: function (name) {
             apiPost("/api/fs/create", { parentDir: browsePath, name: name, kind: "directory" }).then(function (r) {
               if (r && r.ok && r.path) {
                 selectAndSwitchWorkspace(r.path, null);
               } else {
-                showToast((r && r.error) || "Could not create folder");
+                showToast((r && r.error) || tr("couldNotCreateFolder"));
               }
             });
           }
@@ -2089,7 +2609,7 @@
       ].forEach(function (q) {
         var p = document.createElement("button");
         p.type = "button";
-        p.className = "cc-pill";
+        p.className = "cc-pill cc-ltr";
         p.textContent = q.label;
         p.onclick = function () { loadDir(q.path); };
         quickRow.appendChild(p);
@@ -2099,11 +2619,12 @@
       var pathBar = document.createElement("div");
       pathBar.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--app-primary-border-color);border-radius:4px;background:var(--app-secondary-background);margin-bottom:8px;";
       var pathLabel = document.createElement("div");
+      pathLabel.className = "cc-ltr";
       pathLabel.style.cssText = "font-family:var(--app-monospace-font-family,monospace);font-size:11.5px;word-break:break-all;flex:1;";
       var selectHere = document.createElement("button");
       selectHere.type = "button";
       selectHere.className = "cc-btn primary";
-      selectHere.textContent = "Open";
+      selectHere.textContent = tr("open");
       selectHere.onclick = function () { selectAndSwitchWorkspace(browsePath, null); };
       pathBar.appendChild(pathLabel);
       pathBar.appendChild(selectHere);
@@ -2148,12 +2669,14 @@
   function openFileEditorDialog(filePath, initialContent, dialogTitle, onSavedCallback, onCloseExtra) {
     openDialog(dialogTitle || basename(filePath), function (container, hdrRight) {
       var pathHint = document.createElement("div");
+      pathHint.className = "cc-ltr";
       pathHint.style.cssText = "font-family:var(--app-monospace-font-family,monospace);font-size:11px;color:var(--app-secondary-foreground);margin-bottom:8px;word-break:break-all;";
       pathHint.textContent = filePath;
       container.appendChild(pathHint);
 
       var ta = document.createElement("textarea");
       ta.className = "cc-editor-area";
+      ta.setAttribute("dir", "auto");
       ta.spellcheck = false;
       ta.value = initialContent != null ? initialContent : "";
       container.appendChild(ta);
@@ -2162,29 +2685,29 @@
       saveBtn.type = "button";
       saveBtn.className = "cc-btn primary";
       saveBtn.style.padding = "4px 10px";
-      saveBtn.textContent = "Save";
+      saveBtn.textContent = tr("save");
       saveBtn.onclick = function () {
         saveBtn.disabled = true;
-        saveBtn.textContent = "Saving...";
+        saveBtn.textContent = tr("saving");
         apiPost("/api/fs/write", { filePath: filePath, content: ta.value }).then(function (res) {
           saveBtn.disabled = false;
-          saveBtn.textContent = "Save";
+          saveBtn.textContent = tr("save");
           if (res && res.ok) {
-            showToast("Saved " + basename(filePath));
+            showToast(tr("savedFile", basename(filePath)));
             if (typeof onSavedCallback === "function") onSavedCallback();
           } else {
-            showToast((res && res.error) || "Could not save file");
+            showToast((res && res.error) || tr("couldNotSaveFile"));
           }
         }).catch(function () {
           saveBtn.disabled = false;
-          saveBtn.textContent = "Save";
-          showToast("Save failed");
+          saveBtn.textContent = tr("save");
+          showToast(tr("saveFailed"));
         });
       };
       hdrRight.appendChild(saveBtn);
 
       if (initialContent == null) {
-        ta.placeholder = "Loading...";
+        ta.placeholder = tr("loading");
         apiPost("/api/fs/read", { filePath: filePath }).then(function (r) {
           ta.placeholder = "";
           ta.value = (r && r.content) || "";
@@ -2193,29 +2716,64 @@
     }, onCloseExtra);
   }
 
+  function rebuildChromeForLanguage() {
+    applyResolvedLanguage();
+    if (sidebarEl) {
+      try { sidebarEl.remove(); } catch (_) {}
+      sidebarEl = null;
+    }
+    if (scrimEl) {
+      try { scrimEl.remove(); } catch (_) {}
+      scrimEl = null;
+    }
+    if (filesPopoverEl) {
+      try { filesPopoverEl.remove(); } catch (_) {}
+      filesPopoverEl = null;
+    }
+    if (hdrSidebarBtn) {
+      hdrSidebarBtn.setAttribute("aria-label", tr("sidebarToggle"));
+      hdrSidebarBtn.title = tr("sidebarToggle");
+    }
+    if (hdrFilesBtn) {
+      hdrFilesBtn.setAttribute("aria-label", tr("sessionFiles"));
+      hdrFilesBtn.title = tr("sessionFiles");
+    }
+    if (hdrTermBtn) {
+      hdrTermBtn.setAttribute("aria-label", tr("terminal"));
+      hdrTermBtn.title = tr("toggleProjectTerminal");
+    }
+    if (dockFolderSpan) {
+      dockFolderSpan.textContent = tr("terminal") + " · " + basename(currentWorkspace);
+    }
+    hydrateSidebarIfAuthenticated();
+    renderWorkspacesTreeDom();
+  }
+
   // ---------------------------------------------------------------------------
   // 3. Unified Settings Dialog (General · Plugins · Skills · API & Model · System)
   // ---------------------------------------------------------------------------
   function openSettingsDialog(initialTab) {
     var activeTab = initialTab || "general";
-    openDialog("Settings", function (container) {
+    openDialog(tr("settings"), function (container) {
       var tabBar = document.createElement("div");
       tabBar.className = "cc-tabs";
       var content = document.createElement("div");
       container.appendChild(tabBar);
       container.appendChild(content);
 
-      var tabs = [
-        { id: "general", label: "General" },
-        { id: "plugins", label: "Plugins" },
-        { id: "skills", label: "Skills" },
-        { id: "api", label: "API & Model" },
-        { id: "system", label: "System" }
-      ];
+      function getTabs() {
+        return [
+          { id: "general", label: tr("tabGeneral") },
+          { id: "plugins", label: tr("tabPlugins") },
+          { id: "skills", label: tr("tabSkills") },
+          { id: "api", label: tr("tabApi") },
+          { id: "system", label: tr("tabSystem") }
+        ];
+      }
 
       function renderTabs() {
         tabBar.innerHTML = "";
-        tabs.forEach(function (t) {
+        getTabs().forEach(function (t) {
           var b = document.createElement("button");
           b.type = "button";
           b.className = "cc-tab" + (activeTab === t.id ? " active" : "");
@@ -2232,11 +2790,12 @@
       function renderActivePane() {
         activeUpdateRenderer = null;
         content.innerHTML = "";
+        if (dlgTitleEl) dlgTitleEl.textContent = tr("settings");
         if (activeTab === "general") renderGeneralPane(content);
         else if (activeTab === "plugins") renderPluginsPane(content);
         else if (activeTab === "skills") renderSkillsPane(content);
         else if (activeTab === "api") renderApiPane(content);
-        else renderSystemPane(content);
+        else renderSystemPane(content, renderTabs);
       }
 
       renderTabs();
@@ -2253,7 +2812,7 @@
 
   function settingEnumLabel(key, v) {
     if (key === "claudeCode.archiveInactiveSessions") {
-      return v === 0 ? "Never" : (v === 1 ? "1 day" : v + " days");
+      return v === 0 ? tr("never") : (v === 1 ? tr("oneDay") : tr("nDays", v));
     }
     return String(v);
   }
@@ -2274,7 +2833,7 @@
         title.style.cssText = "font-size:13px;font-weight:500;margin-bottom:3px;";
         title.textContent = settingLabel(s.key);
         var desc = document.createElement("div");
-        desc.style.cssText = "font-size:12px;line-height:1.4;color:var(--app-secondary-foreground);word-break:break-word;";
+        desc.style.cssText = "font-size:12px;line-height:1.4;color:var(--app-secondary-foreground);word-break:break-word;unicode-bidi:plaintext;";
         desc.textContent = s.description;
         text.appendChild(title);
         text.appendChild(desc);
@@ -2284,10 +2843,22 @@
           control.disabled = true;
           apiPost("/api/settings/general", { key: s.key, value: value }).then(function (r) {
             control.disabled = false;
-            if (!r || !r.ok) showToast((r && r.error) || "Could not save setting");
+            if (!r || !r.ok) {
+              showToast((r && r.error) || tr("couldNotSaveSetting"));
+              return;
+            }
+            if (s.key === "claudeCode.newLook") {
+              showToast(tr("restartingForNewLook"));
+              var b = getBridge();
+              if (b && typeof b.restartEngineAuth === "function" && BRIDGE_TOKEN) {
+                try { b.restartEngineAuth(BRIDGE_TOKEN); } catch (_) {}
+              } else {
+                setTimeout(function () { window.location.reload(); }, 350);
+              }
+            }
           }).catch(function () {
             control.disabled = false;
-            showToast("Could not save setting");
+            showToast(tr("couldNotSaveSetting"));
           });
         };
 
@@ -2305,7 +2876,7 @@
           if (s.value === undefined || s.value === null) {
             var unset = document.createElement("option");
             unset.value = "";
-            unset.textContent = "(CLI default)";
+            unset.textContent = tr("cliDefault");
             sel.appendChild(unset);
           }
           s.enum.forEach(function (v, idx) {
@@ -2324,7 +2895,7 @@
         el.appendChild(row);
       });
     }).catch(function () {
-      if (el.isConnected) el.textContent = "Could not load settings.";
+      if (el.isConnected) el.textContent = tr("couldNotLoadSettings");
     });
   }
 
@@ -2349,15 +2920,19 @@
         var st = installedMap[pl.name];
         var isInst = !!(st && st.installed);
         var isEn = !!(st && st.enabled !== false);
+        var pTitle = pl.displayName || pl.title || pl.name;
+        var pDesc = currentLang === "ar"
+          ? (pl.descriptionAr || pl.description || "")
+          : (currentLang === "es" ? (pl.descriptionEs || pl.description || "") : (pl.description || ""));
 
         var card = document.createElement("div");
         card.className = "cc-card";
         card.innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">' +
-          '<span style="font-weight:500">' + escapeHtml(pl.title || pl.name) + "</span>" +
-          '<span style="font-size:11px;color:var(--app-secondary-foreground)">' + escapeHtml(pl.version || "") + "</span>" +
+          '<span style="font-weight:500" class="cc-bidi-auto">' + escapeHtml(pTitle) + "</span>" +
+          '<span style="font-size:11px;color:var(--app-secondary-foreground)" class="cc-ltr">' + escapeHtml(pl.version || "") + "</span>" +
           "</div>" +
-          '<div style="font-size:12px;color:var(--app-secondary-foreground);line-height:1.4;margin-bottom:8px">' + escapeHtml(pl.description || "") + "</div>";
+          '<div style="font-size:12px;color:var(--app-secondary-foreground);line-height:1.4;margin-bottom:8px;unicode-bidi:plaintext;">' + escapeHtml(pDesc) + "</div>";
 
         var actions = document.createElement("div");
         actions.style.cssText = "display:flex;gap:6px;";
@@ -2366,14 +2941,14 @@
           var instBtn = document.createElement("button");
           instBtn.type = "button";
           instBtn.className = "cc-btn primary";
-          instBtn.textContent = "Install";
+          instBtn.textContent = tr("install");
           instBtn.onclick = function () {
             if (!b || !BRIDGE_TOKEN) return;
             instBtn.disabled = true;
-            instBtn.textContent = "Installing...";
+            instBtn.textContent = tr("installing");
             var cbId = nextCallbackId("pl_");
             pendingCallbacks[cbId] = function (r) {
-              showToast(r && r.ok ? (pl.title + " installed") : ((r && r.error) || "Install failed"));
+              showToast(r && r.ok ? tr("installedToast", pTitle) : ((r && r.error) || tr("installFailed")));
               renderPluginsPane(el);
             };
             b.installMarketplacePluginAsync(BRIDGE_TOKEN, cbId, pl.name, pl.archiveUrl || "", pl.name, "android-arm64", pl.version || "1.0.0");
@@ -2383,7 +2958,7 @@
           var togBtn = document.createElement("button");
           togBtn.type = "button";
           togBtn.className = "cc-btn";
-          togBtn.textContent = isEn ? "Disable" : "Enable";
+          togBtn.textContent = isEn ? tr("disable") : tr("enable");
           togBtn.onclick = function () {
             if (!b || !BRIDGE_TOKEN) return;
             togBtn.disabled = true;
@@ -2396,7 +2971,7 @@
           var rmBtn = document.createElement("button");
           rmBtn.type = "button";
           rmBtn.className = "cc-btn";
-          rmBtn.textContent = "Remove";
+          rmBtn.textContent = tr("remove");
           rmBtn.onclick = function () {
             if (!b || !BRIDGE_TOKEN) return;
             rmBtn.disabled = true;
@@ -2429,14 +3004,14 @@
       var upBtn = document.createElement("button");
       upBtn.type = "button";
       upBtn.className = "cc-btn primary";
-      upBtn.textContent = "Upload .zip / .skill";
+      upBtn.textContent = tr("uploadSkill");
       upBtn.onclick = function () { fileInp.click(); };
 
       fileInp.onchange = function () {
         var f = fileInp.files && fileInp.files[0];
         if (!f) return;
         upBtn.disabled = true;
-        upBtn.textContent = "Importing...";
+        upBtn.textContent = tr("importing");
         var reader = new FileReader();
         reader.onload = function () {
           var resStr = String(reader.result || "");
@@ -2444,12 +3019,12 @@
           var b64 = comma >= 0 ? resStr.slice(comma + 1) : resStr;
           apiPost("/api/skills/import-zip", { fileName: f.name, base64: b64 }).then(function (r) {
             if (r && r.ok) {
-              showToast("Imported skill: " + r.skillName);
+              showToast(tr("importedSkill", r.skillName));
               renderSkillsPane(el);
             } else {
               upBtn.disabled = false;
-              upBtn.textContent = "Upload .zip / .skill";
-              showToast((r && r.error) || "Import failed");
+              upBtn.textContent = tr("uploadSkill");
+              showToast((r && r.error) || tr("importFailed"));
             }
           });
         };
@@ -2459,13 +3034,14 @@
       var newSkillBtn = document.createElement("button");
       newSkillBtn.type = "button";
       newSkillBtn.className = "cc-btn";
-      newSkillBtn.textContent = "+ New Skill";
+      newSkillBtn.textContent = tr("newSkillBtn");
       newSkillBtn.onclick = function () {
         openPromptModal({
-          title: "New Skill",
-          label: "Skill identifier (slash command)",
+          title: tr("newSkillTitle"),
+          label: tr("skillIdLabel"),
           placeholder: "code-reviewer",
-          confirmLabel: "Create",
+          confirmLabel: tr("create"),
+          ltr: true,
           onConfirm: function (name) {
             var clean = name.toLowerCase().replace(/[^a-z0-9._-]/g, "-").replace(/^-+|-+$/g, "");
             if (!clean) return;
@@ -2497,7 +3073,7 @@
 
       var desc = document.createElement("div");
       desc.style.cssText = "font-size:12px;color:var(--app-secondary-foreground);margin-bottom:8px;";
-      desc.textContent = "Installed skills in ~/.claude/skills:";
+      desc.textContent = tr("installedSkillsHdr");
       el.appendChild(desc);
 
       (data.skills || []).forEach(function (s) {
@@ -2506,6 +3082,7 @@
         row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;";
 
         var left = document.createElement("span");
+        left.className = "cc-ltr";
         left.style.cssText = "font-family:var(--app-monospace-font-family,monospace);font-size:12px;";
         left.textContent = "/" + s.name;
 
@@ -2516,7 +3093,7 @@
           var editBtn = document.createElement("button");
           editBtn.type = "button";
           editBtn.className = "cc-pill";
-          editBtn.textContent = "Edit";
+          editBtn.textContent = tr("edit");
           editBtn.onclick = function () {
             openFileEditorDialog(s.skillMdPath, null, "Skill: " + s.name);
           };
@@ -2526,17 +3103,17 @@
         var delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "cc-pill";
-        delBtn.textContent = "Remove";
+        delBtn.textContent = tr("remove");
         delBtn.onclick = function () {
           openConfirmModal({
-            title: "Remove Skill",
-            message: 'Remove skill "/' + s.name + '"?',
-            confirmLabel: "Remove",
+            title: tr("removeSkillTitle"),
+            message: tr("removeSkillConfirm", s.name),
+            confirmLabel: tr("remove"),
             danger: true,
             onConfirm: function () {
               apiPost("/api/skills/delete", { name: s.name }).then(function (r) {
                 if (r && r.ok) {
-                  showToast("Removed /" + s.name);
+                  showToast(tr("removedSkill", s.name));
                   openSettingsDialog("skills");
                 }
               });
@@ -2560,11 +3137,11 @@
       var statusCard = document.createElement("div");
       statusCard.className = "cc-card";
       var modeLabel = cfg.activeMode === "oauth"
-        ? "Claude.ai Subscription (OAuth)"
-        : (cfg.activeMode === "apikey" ? ("API Key" + (cfg.baseUrl ? " · Custom Endpoint" : "")) : "Not signed in");
+        ? tr("oauthSub")
+        : (cfg.activeMode === "apikey" ? (tr("apiKeyBtn") + (cfg.baseUrl ? " · " + tr("customEndpoint") : "")) : tr("notSignedIn"));
       statusCard.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:center">' +
-        '<span style="color:var(--app-secondary-foreground);font-size:12px">Active Authentication</span>' +
+        '<span style="color:var(--app-secondary-foreground);font-size:12px">' + escapeHtml(tr("activeAuth")) + '</span>' +
         '<span style="font-weight:500;font-size:12px">' + escapeHtml(modeLabel) + "</span>" +
         "</div>";
       el.appendChild(statusCard);
@@ -2579,7 +3156,7 @@
       ].forEach(function (pr) {
         var p = document.createElement("button");
         p.type = "button";
-        p.className = "cc-pill";
+        p.className = "cc-pill cc-ltr";
         p.textContent = pr.label;
         p.onclick = function () {
           urlInp.value = pr.url;
@@ -2591,29 +3168,32 @@
 
       var l1 = document.createElement("label");
       l1.className = "cc-label";
-      l1.textContent = "API Key" + (cfg.hasApiKey ? " (saved: " + cfg.maskedApiKey + ")" : "");
+      l1.textContent = tr("apiKeyBtn") + (cfg.hasApiKey ? tr("savedKeySuffix", cfg.maskedApiKey) : "");
       var keyInp = document.createElement("input");
       keyInp.type = "password";
-      keyInp.className = "cc-input";
-      keyInp.placeholder = cfg.hasApiKey ? "Leave blank to keep saved key" : "sk-ant-api03-...";
+      keyInp.className = "cc-input cc-ltr";
+      keyInp.setAttribute("dir", "ltr");
+      keyInp.placeholder = cfg.hasApiKey ? tr("keepSavedKeyPlaceholder") : "sk-ant-api03-...";
       keyInp.style.marginBottom = "10px";
 
       var l2 = document.createElement("label");
       l2.className = "cc-label";
-      l2.textContent = "Base URL (optional)";
+      l2.textContent = tr("baseUrlLabel");
       var urlInp = document.createElement("input");
       urlInp.type = "text";
-      urlInp.className = "cc-input";
+      urlInp.className = "cc-input cc-ltr";
+      urlInp.setAttribute("dir", "ltr");
       urlInp.value = cfg.baseUrl || "";
       urlInp.placeholder = "https://api.anthropic.com";
       urlInp.style.marginBottom = "10px";
 
       var l3 = document.createElement("label");
       l3.className = "cc-label";
-      l3.textContent = "Default Model Override (optional)";
+      l3.textContent = tr("defaultModelLabel");
       var modelInp = document.createElement("input");
       modelInp.type = "text";
-      modelInp.className = "cc-input";
+      modelInp.className = "cc-input cc-ltr";
+      modelInp.setAttribute("dir", "ltr");
       modelInp.value = cfg.model || "";
       modelInp.placeholder = "claude-sonnet-4-5";
       modelInp.style.marginBottom = "12px";
@@ -2624,7 +3204,7 @@
       var saveBtn = document.createElement("button");
       saveBtn.type = "button";
       saveBtn.className = "cc-btn primary";
-      saveBtn.textContent = cfg.activeMode === "oauth" ? "Switch to API Key" : "Apply API Key";
+      saveBtn.textContent = cfg.activeMode === "oauth" ? tr("switchToApiKey") : tr("applyApiKey");
       saveBtn.onclick = function () {
         var typedKey = keyInp.value.trim();
         if (!typedKey && !cfg.hasApiKey) {
@@ -2632,11 +3212,11 @@
           return;
         }
         saveBtn.disabled = true;
-        saveBtn.textContent = "Applying...";
+        saveBtn.textContent = tr("applying");
         if (typedKey && !persistApiKeySecurely(typedKey)) {
           saveBtn.disabled = false;
-          saveBtn.textContent = cfg.activeMode === "oauth" ? "Switch to API Key" : "Apply API Key";
-          showToast("Could not store the API key securely on this device");
+          saveBtn.textContent = cfg.activeMode === "oauth" ? tr("switchToApiKey") : tr("applyApiKey");
+          showToast(tr("keystoreError"));
           return;
         }
         var payload = {
@@ -2656,7 +3236,7 @@
         var clrBtn = document.createElement("button");
         clrBtn.type = "button";
         clrBtn.className = "cc-btn";
-        clrBtn.textContent = cfg.hasOAuthBackup ? "Restore Claude.ai Subscription" : "Clear API Key";
+        clrBtn.textContent = cfg.hasOAuthBackup ? tr("restoreOAuth") : tr("clearApiKey");
         clrBtn.onclick = function () {
           clrBtn.disabled = true;
           clearStoredApiKey();
@@ -2678,20 +3258,49 @@
     });
   }
 
-  function renderSystemPane(el) {
+  function renderSystemPane(el, onRefreshTabs) {
     var b = getBridge();
     var curTheme = (b && typeof b.getTheme === "function") ? b.getTheme() : INITIAL_THEME;
-    var appVer = (b && typeof b.getAppVersion === "function") ? b.getAppVersion() : "2.1.331-r1";
+    var appVer = (b && typeof b.getAppVersion === "function") ? b.getAppVersion() : "2.1.335-r1";
+
+    var langCard = document.createElement("div");
+    langCard.className = "cc-card";
+    langCard.innerHTML = '<div class="cc-label" style="margin-bottom:8px">' + escapeHtml(tr("languageLabel")) + "</div>";
+    var lRow = document.createElement("div");
+    lRow.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;";
+    [
+      { id: "system", label: tr("langSystem") },
+      { id: "en", label: "English" },
+      { id: "es", label: "Español" },
+      { id: "ar", label: "العربية" }
+    ].forEach(function (l) {
+      var lb = document.createElement("button");
+      lb.type = "button";
+      lb.className = "cc-pill" + (userLangPref === l.id ? " active" : "");
+      lb.textContent = l.label;
+      lb.onclick = function () {
+        userLangPref = l.id;
+        try { localStorage.setItem("cc_ui_lang", l.id); } catch (_) {}
+        rebuildChromeForLanguage();
+        if (dlgTitleEl) dlgTitleEl.textContent = tr("settings");
+        if (typeof onRefreshTabs === "function") onRefreshTabs();
+        el.innerHTML = "";
+        renderSystemPane(el, onRefreshTabs);
+      };
+      lRow.appendChild(lb);
+    });
+    langCard.appendChild(lRow);
+    el.appendChild(langCard);
 
     var themeCard = document.createElement("div");
     themeCard.className = "cc-card";
-    themeCard.innerHTML = '<div class="cc-label" style="margin-bottom:8px">Appearance</div>';
+    themeCard.innerHTML = '<div class="cc-label" style="margin-bottom:8px">' + escapeHtml(tr("appearance")) + "</div>";
     var tRow = document.createElement("div");
-    tRow.style.cssText = "display:flex;gap:6px;";
+    tRow.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;";
     [
-      { id: "dark", label: "Dark" },
-      { id: "light", label: "Light" },
-      { id: "system", label: "System" }
+      { id: "dark", label: tr("themeDark") },
+      { id: "light", label: tr("themeLight") },
+      { id: "system", label: tr("themeSystem") }
     ].forEach(function (t) {
       var tb = document.createElement("button");
       tb.type = "button";
@@ -2700,7 +3309,8 @@
       tb.onclick = function () {
         if (b && typeof b.setThemeByUser === "function") b.setThemeByUser(t.id);
         applyResolvedTheme(t.id === "light" ? "light" : "dark");
-        renderSystemPane(el);
+        el.innerHTML = "";
+        renderSystemPane(el, onRefreshTabs);
       };
       tRow.appendChild(tb);
     });
@@ -2710,21 +3320,36 @@
     var sysCard = document.createElement("div");
     sysCard.className = "cc-card";
     sysCard.innerHTML =
-      '<div style="display:flex;justify-content:space-between;margin-bottom:10px"><span>Claude Code Engine</span><span style="color:var(--app-secondary-foreground)">v' + escapeHtml(appVer) + " (ARM64)</span></div>";
+      '<div style="display:flex;justify-content:space-between;margin-bottom:10px"><span>' + escapeHtml(tr("engineLabel")) + '</span><span class="cc-ltr" style="color:var(--app-secondary-foreground)">v' + escapeHtml(appVer) + " (ARM64)</span></div>";
 
     var actRow = document.createElement("div");
     actRow.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;";
     var updBtn = document.createElement("button");
     updBtn.type = "button";
     updBtn.className = "cc-btn";
-    updBtn.textContent = "Check for Updates";
+    updBtn.textContent = tr("checkForUpdates");
     updBtn.onclick = function () {
       if (b && b.checkForAppUpdates) {
-        showToast("Checking GitHub releases...");
+        showToast(tr("checkingReleases"));
         b.checkForAppUpdates(true);
       }
     };
     actRow.appendChild(updBtn);
+
+    if (b && typeof b.restartEngineAuth === "function" && BRIDGE_TOKEN) {
+      var rstBtn = document.createElement("button");
+      rstBtn.type = "button";
+      rstBtn.className = "cc-btn";
+      rstBtn.textContent = tr("restartHost");
+      rstBtn.onclick = function () {
+        rstBtn.disabled = true;
+        showToast(tr("restartingHost"));
+        closeDialog();
+        try { b.restartEngineAuth(BRIDGE_TOKEN); } catch (_) {}
+      };
+      actRow.appendChild(rstBtn);
+    }
+
     sysCard.appendChild(actRow);
 
     var updBanner = document.createElement("div");
@@ -2736,7 +3361,7 @@
         var ap = document.createElement("button");
         ap.type = "button";
         ap.className = "cc-btn primary";
-        ap.textContent = "Install Update " + (latestUpdateState.version || "");
+        ap.textContent = tr("installUpdate", latestUpdateState.version || "");
         ap.onclick = function () { if (b && BRIDGE_TOKEN) b.applyAppUpdateAuth(BRIDGE_TOKEN); };
         updBanner.appendChild(ap);
       }
@@ -2750,13 +3375,13 @@
     apiGet("/api/auth/config").then(function (cfg) {
       if (!acctCard.isConnected) return;
       var modeLabel = (cfg && cfg.activeMode === "oauth")
-        ? "Claude.ai Subscription"
-        : ((cfg && cfg.activeMode === "apikey") ? ("API Key" + (cfg.maskedApiKey ? " (" + cfg.maskedApiKey + ")" : "")) : "Signed out");
+        ? tr("claudeSubShort")
+        : ((cfg && cfg.activeMode === "apikey") ? (tr("apiKeyBtn") + (cfg.maskedApiKey ? " (" + cfg.maskedApiKey + ")" : "")) : tr("signedOut"));
 
       var head = document.createElement("div");
       head.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;";
       var title = document.createElement("span");
-      title.textContent = "Account";
+      title.textContent = tr("account");
       var status = document.createElement("span");
       status.style.cssText = "color:var(--app-secondary-foreground);font-size:12px;";
       status.textContent = modeLabel;
@@ -2767,20 +3392,20 @@
       var signOutBtn = document.createElement("button");
       signOutBtn.type = "button";
       signOutBtn.className = "cc-btn danger";
-      signOutBtn.textContent = "Sign out";
+      signOutBtn.textContent = tr("signOut");
       signOutBtn.disabled = !cfg || cfg.activeMode === "none";
       signOutBtn.onclick = function () {
         openConfirmModal({
-          title: "Sign out",
-          message: "Sign out of Claude Code on this device? Your projects and chat history will stay saved.",
-          confirmLabel: "Sign out",
+          title: tr("signOut"),
+          message: tr("signOutConfirm"),
+          confirmLabel: tr("signOut"),
           danger: true,
           onConfirm: function () {
             clearStoredApiKey();
             apiPost("/api/auth/logout", {}).then(function (res) {
               navigateAfterAuthChange(res);
             }).catch(function () {
-              showToast("Could not sign out");
+              showToast(tr("couldNotSignOut"));
             });
           }
         });
@@ -2898,9 +3523,9 @@
     activePrompt = state;
 
     var title;
-    if (pkt.kind === "quickpick") title = pkt.title || pkt.placeHolder || "Choose an option";
-    else if (pkt.kind === "input") title = pkt.title || "Input";
-    else title = pkt.level === "error" ? "Error" : (pkt.level === "warn" ? "Warning" : "Claude Code");
+    if (pkt.kind === "quickpick") title = pkt.title || pkt.placeHolder || tr("chooseOption");
+    else if (pkt.kind === "input") title = pkt.title || tr("inputTitle");
+    else title = pkt.level === "error" ? tr("errorTitle") : (pkt.level === "warn" ? tr("warningTitle") : "Claude Code");
 
     openDialog(title, function (container) {
       var actions = document.createElement("div");
@@ -2908,16 +3533,16 @@
 
       if (pkt.kind === "message") {
         var msg = document.createElement("div");
-        msg.style.cssText = "font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word;";
+        msg.style.cssText = "font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext;";
         msg.textContent = pkt.message || "";
         container.appendChild(msg);
         if (pkt.detail) {
           var det = document.createElement("div");
-          det.style.cssText = "font-size:12px;line-height:1.45;color:var(--app-secondary-foreground);white-space:pre-wrap;word-break:break-word;margin-top:8px;";
+          det.style.cssText = "font-size:12px;line-height:1.45;color:var(--app-secondary-foreground);white-space:pre-wrap;word-break:break-word;margin-top:8px;unicode-bidi:plaintext;";
           det.textContent = pkt.detail;
           container.appendChild(det);
         }
-        actions.appendChild(promptButton("Cancel", "", function () { closeDialog(); }));
+        actions.appendChild(promptButton(tr("cancel"), "", function () { closeDialog(); }));
         (pkt.items || []).forEach(function (label, idx) {
           actions.appendChild(promptButton(label, "", function () {
             replyUserPrompt(state, { index: idx });
@@ -2951,7 +3576,7 @@
           };
           container.appendChild(row);
         });
-        actions.appendChild(promptButton("Cancel", "", function () { closeDialog(); }));
+        actions.appendChild(promptButton(tr("cancel"), "", function () { closeDialog(); }));
         container.appendChild(actions);
       } else {
         if (pkt.prompt) {
@@ -2962,7 +3587,8 @@
         }
         var inp = document.createElement("input");
         inp.type = pkt.password ? "password" : "text";
-        inp.className = "cc-input";
+        inp.className = pkt.password ? "cc-input cc-ltr" : "cc-input";
+        inp.setAttribute("dir", pkt.password ? "ltr" : "auto");
         inp.value = pkt.value || "";
         inp.placeholder = pkt.placeHolder || "";
         container.appendChild(inp);
@@ -2982,8 +3608,8 @@
             submit();
           }
         };
-        actions.appendChild(promptButton("Cancel", "", function () { closeDialog(); }));
-        actions.appendChild(promptButton("OK", "primary", submit));
+        actions.appendChild(promptButton(tr("cancel"), "", function () { closeDialog(); }));
+        actions.appendChild(promptButton(tr("ok"), "primary", submit));
         container.appendChild(actions);
         setTimeout(function () { inp.focus(); inp.select(); }, 30);
       }
@@ -3028,7 +3654,7 @@
         hideActionToast();
       }));
     });
-    row.appendChild(promptButton("Dismiss", "", function () { hideActionToast(); }));
+    row.appendChild(promptButton(tr("dismiss"), "", function () { hideActionToast(); }));
     actionToastEl.appendChild(row);
     actionToastEl.style.display = "block";
     state.timer = setTimeout(function () {
@@ -3036,10 +3662,24 @@
     }, 20000);
   }
 
+  // Ensure every chat composer (<textarea> / contenteditable) and text input inside #root
+  // supports seamless Right-to-Left (Arabic/Hebrew/Persian) & bidirectional editing (`dir="auto"`).
+  function syncRtlComposerAttributes() {
+    var root = document.getElementById("root");
+    if (!root) return;
+    var nodes = root.querySelectorAll('textarea:not([dir]), [contenteditable="true"]:not([dir]), input[type="text"]:not([dir]):not(.cc-ltr), input[type="search"]:not([dir])');
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].closest(".monaco-editor")) {
+        nodes[i].setAttribute("dir", "auto");
+      }
+    }
+  }
+
   var domSyncScheduled = false;
   function syncDomIntegrations() {
     syncLoginScreenOption();
     syncAuthenticatedHeader();
+    syncRtlComposerAttributes();
   }
 
   function scheduleDomIntegrations() {
@@ -3053,6 +3693,7 @@
 
   function boot() {
     injectNativeStyles();
+    applyResolvedLanguage();
     applyResolvedTheme(INITIAL_THEME);
     hydrateSidebarIfAuthenticated();
 

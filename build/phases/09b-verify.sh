@@ -29,6 +29,8 @@ required = [
     "assets/runtime/host/extension.js",
     "assets/runtime/host/webview/index.js",
     "assets/runtime/host/webview/index.css",
+    "assets/runtime/host/webview/newLook.css",
+    "assets/runtime/host/webview/diagram.js",
     "assets/runtime/bundled-skills/pdf/SKILL.md",
     "assets/runtime/bundled-skills/docx/SKILL.md",
     "assets/runtime/bundled-skills/xlsx/SKILL.md",

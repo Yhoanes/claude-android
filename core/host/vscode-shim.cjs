@@ -1,7 +1,7 @@
 "use strict";
 
 /**
- * vscode-shim.cjs — Native Standalone Host Shim for Anthropic Claude Code v2.1.331
+ * vscode-shim.cjs — Native Standalone Host Shim for Anthropic Claude Code v2.1.335
  *
  * Implements the exact `vscode` module surface consumed by `extension.js` so the
  * official Claude Code Full-Editor Agentic UI (`IS_FULL_EDITOR = true`) runs
@@ -464,6 +464,7 @@ function createVSCodeShim(hostOpts) {
   const NotebookCellKind = { Markup: 1, Code: 2 };
   const NotebookEditorRevealType = { Default: 0, InCenter: 1, InCenterIfOutsideViewport: 2, AtTop: 3 };
   const DiagnosticSeverity = { Error: 0, Warning: 1, Information: 2, Hint: 3 };
+  const LogLevel = { Off: 0, Trace: 1, Debug: 2, Info: 3, Warning: 4, Error: 5 };
   const CodeActionTriggerKind = { Invoke: 1, Automatic: 2 };
 
   class CodeActionKind {
@@ -1330,7 +1331,7 @@ function createVSCodeShim(hostOpts) {
         error: (...a) => log(`[ext:${name}:ERROR]`, ...a),
         debug: () => {},
         trace: () => {},
-        logLevel: 2,
+        logLevel: LogLevel.Info,
         onDidChangeLogLevel: new EventEmitter().event,
         dispose: () => {},
       };
@@ -1604,6 +1605,9 @@ function createVSCodeShim(hostOpts) {
     onDidChangeTelemetryEnabled: telemetryEmitter.event,
     remoteName: undefined,
     shell: process.env.SHELL || "/system/bin/sh",
+    onDidChangeShell: new EventEmitter().event,
+    logLevel: LogLevel.Info,
+    onDidChangeLogLevel: new EventEmitter().event,
     uiKind: UIKind.Desktop,
     uriScheme: process.env.CC_OAUTH_SCHEME || "claudecode",
     async openExternal(target) {
@@ -1793,6 +1797,7 @@ function createVSCodeShim(hostOpts) {
     NotebookRange,
     NotebookCellData,
     DiagnosticSeverity,
+    LogLevel,
     CodeActionKind,
     CodeAction,
     CodeActionTriggerKind,

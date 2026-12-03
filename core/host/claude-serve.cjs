@@ -2,7 +2,7 @@
 "use strict";
 
 /**
- * claude-serve.cjs — Standalone Agentic Host Server for Claude Code Android (v2.1.325)
+ * claude-serve.cjs — Standalone Agentic Host Server for Claude Code Android (v2.1.335)
  *
  * Runs Anthropic's official `extension.js` + Full-Editor React UI (`webview/index.js`)
  * over a local loopback HTTP + RFC-6455 WebSocket + native PTY server (`127.0.0.1:45177`).
@@ -575,6 +575,7 @@ function broadcastPanelList() {
 
 const workspacePanels = new Map();
 const GENERAL_SETTING_KEYS = [
+  "claudeCode.newLook",
   "claudeCode.initialPermissionMode",
   "claudeCode.allowDangerouslySkipPermissions",
   "claudeCode.focusView",
@@ -795,6 +796,23 @@ function renderPanelHtml(panel, themeHint, initialSessionId) {
     /<meta\s+name="viewport"[^>]*>/i,
     `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">`
   );
+
+  // Inject ES2023/ES2024 WebView compatibility polyfills (Android 9-12 / HarmonyOS / Chromium < 124)
+  // ahead of Anthropic's ES module bundle (webview/index.js uses .toSorted, .toReversed, .toSpliced, AbortSignal.timeout).
+  const webviewPolyfills = `<script>(function(){` +
+    `if(!Array.prototype.toSorted){Object.defineProperty(Array.prototype,"toSorted",{value:function(fn){var c=Array.prototype.slice.call(this);return fn!==undefined?c.sort(fn):c.sort();},configurable:true,writable:true});}` +
+    `if(!Array.prototype.toReversed){Object.defineProperty(Array.prototype,"toReversed",{value:function(){return Array.prototype.slice.call(this).reverse();},configurable:true,writable:true});}` +
+    `if(!Array.prototype.toSpliced){Object.defineProperty(Array.prototype,"toSpliced",{value:function(start,del){var c=Array.prototype.slice.call(this);var a=[start];if(arguments.length>1)a.push(del);for(var i=2;i<arguments.length;i++)a.push(arguments[i]);Array.prototype.splice.apply(c,a);return c;},configurable:true,writable:true});}` +
+    `if(!Array.prototype.with){Object.defineProperty(Array.prototype,"with",{value:function(i,v){var c=Array.prototype.slice.call(this);var n=Number(i);var idx=n<0?c.length+n:n;if(idx<0||idx>=c.length)throw new RangeError("Invalid index");c[idx]=v;return c;},configurable:true,writable:true});}` +
+    `if(typeof Promise.withResolvers!=="function"){Promise.withResolvers=function(){var res,rej,p=new Promise(function(a,b){res=a;rej=b;});return{promise:p,resolve:res,reject:rej};};}` +
+    `if(typeof AbortSignal!=="undefined"){` +
+      `if(typeof AbortSignal.timeout!=="function"){AbortSignal.timeout=function(ms){var c=new AbortController();setTimeout(function(){try{c.abort(new DOMException("Signal timed out","TimeoutError"));}catch(_){c.abort();}},ms);return c.signal;};}` +
+      `if(typeof AbortSignal.any!=="function"){AbortSignal.any=function(sigs){var c=new AbortController(),l=Array.prototype.slice.call(sigs||[]);for(var i=0;i<l.length;i++){if(l[i]&&l[i].aborted){c.abort(l[i].reason);return c.signal;}}for(var j=0;j<l.length;j++){if(l[j])l[j].addEventListener("abort",function(e){c.abort(e.target&&e.target.reason);},{once:true});}return c.signal;};}` +
+    `}` +
+    `if(typeof Object.groupBy!=="function"){Object.groupBy=function(items,fn){var o=Object.create(null),arr=Array.from(items),i=0;for(;i<arr.length;i++){var k=fn(arr[i],i);if(!o[k])o[k]=[];o[k].push(arr[i]);}return o;};}` +
+    `if(typeof window.structuredClone!=="function"){window.structuredClone=function(v){return v===undefined?undefined:JSON.parse(JSON.stringify(v));};}` +
+  `})();</script>`;
+  html = html.replace(/<head>/i, `<head>\n        ${webviewPolyfills}`);
 
   const resolvedTheme = themeHint === "light" ? "light" : "dark";
   const bodyClass = (resolvedTheme === "light" ? "vscode-light" : "vscode-dark") + (optimisticAuth ? " cc-authed" : "");
@@ -2109,7 +2127,7 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, {
         ok: true,
         name: "claude-code-android",
-        version: "2.1.331",
+        version: "2.1.335",
         workspace: activeWsPath,
         workspacePtyAlive: Boolean(wsPty && wsPty.alive),
         panelCount: shim.getPanels().size,
@@ -2360,7 +2378,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === "/api/skills/import-zip" && req.method === "POST") {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 24 * 1024 * 1024);
       const b64 = String(body.base64 || "");
       const fileName = String(body.fileName || "skill.zip").replace(/\.(zip|skill)$/i, "");
       if (!b64) {
@@ -2416,7 +2434,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === "/api/fs/write" && req.method === "POST") {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 12 * 1024 * 1024);
       const fp = canonicalizeAndroidPath(String(body.filePath || ""));
       if (!body.filePath || !fp.startsWith("/") || isSensitiveAppPath(fp)) {
         return sendJson(res, 403, { ok: false, error: "Protected or invalid file path" });

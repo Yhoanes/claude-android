@@ -1,7 +1,7 @@
 # Claude Code Android Agent Rules & Environment Guidelines
 
 > [!NOTE]
-> This instruction file (`CLAUDE.md`) is automatically loaded in Claude Code for Android (`v2.1.331`).
+> This instruction file (`CLAUDE.md`) is automatically loaded in Claude Code for Android (`v2.1.335`).
 > It defines the native Android ARM64 operating environment, package management, and optional ADB/Shizuku plugin tools.
 
 ---

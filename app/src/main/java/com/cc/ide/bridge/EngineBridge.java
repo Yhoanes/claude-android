@@ -9,6 +9,7 @@ import com.cc.ide.util.AtomicFileWriter;
 import com.cc.ide.util.CoreUrl;
 import com.cc.ide.util.FileModeUtil;
 import com.cc.ide.util.IoUtil;
+import com.cc.ide.util.Sha256;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -232,6 +233,26 @@ public final class EngineBridge {
         }
     }
 
+    private String lookupCatalogSha256(String safeName) {
+        try {
+            JSONObject cat = new JSONObject(getPluginsCatalogJson());
+            JSONArray arr = cat.optJSONArray("plugins");
+            if (arr != null) {
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject item = arr.optJSONObject(i);
+                    if (item != null && safeName.equals(item.optString("name", ""))) {
+                        String sha = item.optString("sha256", "").trim().toLowerCase(java.util.Locale.ROOT);
+                        if (sha.length() == 64) {
+                            return sha;
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return "";
+    }
+
     public String installMarketplacePlugin(String pluginName, String archiveUrl,
                                            String catalogId, String marketplace, String version) {
         JSONObject res = new JSONObject();
@@ -256,6 +277,17 @@ public final class EngineBridge {
         try {
             String url = resolvePluginArchiveUrl(safeName, archiveUrl);
             downloadPluginZipVerified(url, tmpZip);
+            String expectedSha = lookupCatalogSha256(safeName);
+            if (!expectedSha.isEmpty()) {
+                String actualSha;
+                try (FileInputStream zfis = new FileInputStream(tmpZip)) {
+                    actualSha = Sha256.of(zfis).toLowerCase(java.util.Locale.ROOT);
+                }
+                if (!expectedSha.equals(actualSha)) {
+                    tmpZip.delete();
+                    throw new SecurityException("Plugin archive SHA-256 verification failed for " + safeName);
+                }
+            }
 
             deleteRecursive(stagingDir);
             if (!stagingDir.mkdirs() && !stagingDir.isDirectory()) {

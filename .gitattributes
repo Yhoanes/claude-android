@@ -1,0 +1,50 @@
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.env text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.xml text eol=lf
+*.java text eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.awk text eol=lf
+*.md text eol=lf
+*.sha256 text eol=lf
+
+core/tools/* text eol=lf
+core/tools/cc-pty binary
+core/tools/opencode-pty binary
+core/tools/rish_shizuku.dex binary
+
+env/pkg/pkg text eol=lf
+env/overlay/bin/* text eol=lf
+env/overlay/bin/agy-box binary
+env/overlay/bin/cc-box binary
+env/overlay/bin/rg binary
+env/overlay/lib/* binary
+env/overlay/etc/* text eol=lf
+env/overlay/etc/tls/certs/java/cacerts binary
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.woff2 binary
+*.ttf binary
+*.jar binary
+*.dex binary
+*.so binary
+*.node binary
+*.gz binary
+*.zst binary
+*.zip binary
+*.apk binary
+core/claude-core.tar.gz.part-* binary

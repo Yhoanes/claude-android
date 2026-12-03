@@ -2,7 +2,7 @@
 
 **Ask questions, request changes, or get help understanding your code.**
 
-Type your message in the input field and press Enter. Claude can help you:
+Type your message in the message box and press Enter. Claude can help you:
 
 - Explain what code does
 - Fix bugs and errors

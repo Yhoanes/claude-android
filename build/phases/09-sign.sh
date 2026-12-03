@@ -22,6 +22,12 @@ if [ "${DEV_MODE:-0}" -eq 0 ]; then
     if [ -n "$REL_ENV" ] && [ -f "$REL_ENV" ]; then
         # shellcheck disable=SC1090
         . "$REL_ENV"
+        if [ -n "${CC_RELEASE_KEYSTORE:-}" ] && [ ! -f "${CC_RELEASE_KEYSTORE}" ]; then
+            _SIBLING_KS="$(dirname "$REL_ENV")/$(basename "$CC_RELEASE_KEYSTORE")"
+            if [ -f "$_SIBLING_KS" ]; then
+                CC_RELEASE_KEYSTORE="$_SIBLING_KS"
+            fi
+        fi
     fi
     if [ -n "${CC_RELEASE_KEYSTORE:-}" ] && [ -f "${CC_RELEASE_KEYSTORE}" ]; then
         SIGN_KS="$CC_RELEASE_KEYSTORE"

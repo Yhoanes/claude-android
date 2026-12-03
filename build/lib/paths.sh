@@ -6,6 +6,7 @@ load_app_env() {
     local file="$1" line key value
     [ -f "$file" ] || { printf '\n[FATAL] env file not found: %s\n' "$file" >&2; exit 1; }
     while IFS= read -r line || [ -n "$line" ]; do
+        line="${line%$'\r'}"
         case "$line" in
             ''|\#*) continue ;;
             *=*) ;;
@@ -35,11 +36,8 @@ setup_paths() {
     local cfg="$PROJECT/config"
     [ -d "$cfg" ] || { printf '\n[FATAL] config dir not found: %s\n' "$cfg" >&2; exit 1; }
 
-    set -a
-    # shellcheck disable=SC1090
-    . "$cfg/paths.env"
-    . "$cfg/tools.env"
-    set +a
+    load_app_env "$cfg/paths.env"
+    load_app_env "$cfg/tools.env"
     load_app_env "$cfg/app.env"
 
     CONFIG_DIR="$cfg"

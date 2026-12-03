@@ -16,7 +16,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/** Phase 1: extract + verify Claude Code v2.1.325 runtime, host server, and Bionic Node. */
+/** Phase 1: extract + verify Claude Code v2.1.335 runtime, host server, and Bionic Node. */
 public final class CoreInstaller {
 
     private static final String TAG = "CoreInstaller";

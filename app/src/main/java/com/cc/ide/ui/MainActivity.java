@@ -590,9 +590,15 @@ public class MainActivity extends Activity
         handler.post(() -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
                     && !android.os.Environment.isExternalStorageManager()) {
+                String lang = java.util.Locale.getDefault().getLanguage();
+                String msg = "es".equalsIgnoreCase(lang)
+                        ? "Activa acceso a archivos para abrir carpetas del dispositivo"
+                        : ("ar".equalsIgnoreCase(lang)
+                                ? "يرجى تفعيل إذن الوصول إلى الملفات لفتح مجلدات الجهاز"
+                                : "Enable All Files Access to open device folders");
                 android.widget.Toast.makeText(
                         this,
-                        "Activa acceso a archivos para abrir carpetas del dispositivo",
+                        msg,
                         android.widget.Toast.LENGTH_LONG).show();
                 requestStoragePermissions();
                 resolveDirectoryJsCallback(callbackId, "");

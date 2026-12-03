@@ -216,3 +216,35 @@ html, body {
     box-sizing: border-box;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Native Bidirectional & Right-to-Left (Arabic / Hebrew / Persian) Support
+ * -------------------------------------------------------------------------- */
+#root textarea,
+#root [contenteditable="true"],
+#root p,
+#root li,
+#root blockquote,
+#root h1,
+#root h2,
+#root h3,
+#root h4,
+.cc-bidi-auto {
+  unicode-bidi: plaintext;
+}
+
+#root pre,
+#root code,
+#root .monaco-editor,
+#cc-xterm-host,
+.cc-ltr {
+  direction: ltr !important;
+  unicode-bidi: embed;
+  text-align: left;
+}
+
+#root p > code,
+#root li > code {
+  unicode-bidi: isolate;
+}
+
